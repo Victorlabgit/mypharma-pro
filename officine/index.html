@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Pharmacienne virtuelle (IA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="officine.css">
+</head>
+<body>
+<!-- GÉNÉRÉ par pro/build_pro.py depuis pro/src/officine.html. Paramètres : ?p=<id pharmacie>&mode=site|borne&api=demo -->
+<section id="lea-scene" class="officine" aria-label="L'officine virtuelle">
+  <div class="officine__mur">
+    <div class="etageres" aria-hidden="true"><div class="meuble" id="m1"></div><div class="meuble" id="m2"></div></div>
+    <div class="neon" aria-hidden="true"><svg class="croix" viewBox="0 0 60 60" aria-hidden="true"><path d="M21 3h18v18h18v18H39v18H21V39H3V21h18z"/></svg></div>
+    <div class="faisceau" aria-hidden="true"></div>
+    <p class="enseigne" id="enseigne"></p>
+  </div>
+  <div class="lea-wrap"><svg id="lea" viewBox="0 0 400 520" role="img" aria-label="Pharmacienne virtuelle (IA)">
+ <defs>
+  <linearGradient id="peau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d6c1"/><stop offset="1" stop-color="#e3b597"/></linearGradient>
+  <radialGradient id="joue" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ea9a8a" stop-opacity=".45"/><stop offset="1" stop-color="#ea9a8a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="blouse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6ebe8"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe5e1"/></linearGradient>
+  <linearGradient id="chev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a2f1f"/><stop offset=".6" stop-color="#2c1a10"/><stop offset="1" stop-color="#1e110a"/></linearGradient>
+  <linearGradient id="reflet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5038" stop-opacity="0"/><stop offset=".5" stop-color="#8a5a3e" stop-opacity=".55"/><stop offset="1" stop-color="#7a5038" stop-opacity="0"/></linearGradient>
+ </defs>
+ <path d="M92 214 Q76 86 200 66 Q324 86 308 214 L322 372 Q200 340 78 372Z" fill="url(#chev)"/>
+ <path d="M36 520 Q42 382 200 350 Q358 382 364 520Z" fill="url(#blouse)"/>
+ <path d="M160 352 L200 428 L240 352 Q200 366 160 352Z" fill="#1f5c44"/>
+ <path d="M168 356 Q200 372 232 356" stroke="#2fd47c" stroke-width="3" fill="none" opacity=".7"/>
+ <path d="M148 360 L200 442 L126 474Z M252 360 L200 442 L274 474Z" fill="#f6f8f6" stroke="#dbe1dd"/>
+ <path d="M200 442 L200 520" stroke="#d5dbd7" stroke-width="2"/>
+ <circle cx="200" cy="470" r="3" fill="#cfd6d1"/><circle cx="200" cy="500" r="3" fill="#cfd6d1"/>
+ <path d="M84 440 Q90 470 110 488" stroke="#dbe1dd" stroke-width="2" fill="none"/>
+ <rect x="104" y="455" width="40" height="5" rx="2" fill="#1f5c44" transform="rotate(-8 124 457)"/>
+ <g transform="translate(258 438)"><rect width="72" height="26" rx="6" fill="#fff" stroke="#cdd5cf"/>
+  <rect x="6" y="7" width="12" height="12" rx="2" fill="#2fd47c"/><text x="44" y="17.5" font-size="10" font-weight="600" text-anchor="middle" fill="#1f5c44" font-family="Inter,sans-serif">IA</text></g>
+ <path d="M174 298 L174 360 Q200 374 226 360 L226 298Z" fill="url(#peau)"/>
+ <ellipse cx="200" cy="214" rx="78" ry="97" fill="url(#peau)"/>
+ <ellipse cx="122" cy="222" rx="10" ry="16" fill="#e8bd9f"/><ellipse cx="278" cy="222" rx="10" ry="16" fill="#e8bd9f"/>
+ <circle cx="122" cy="242" r="3.5" fill="#d8c08a"/><circle cx="278" cy="242" r="3.5" fill="#d8c08a"/>
+ <path d="M116 192 Q122 92 200 88 Q274 92 286 178 Q246 120 176 136 Q140 148 116 192Z" fill="url(#chev)"/>
+ <path d="M150 112 Q200 92 250 110" stroke="url(#reflet)" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <g id="yeux">
+  <path d="M154 212 Q170 200 186 212 Q170 222 154 212Z" fill="#fff"/><path d="M214 212 Q230 200 246 212 Q230 222 214 212Z" fill="#fff"/>
+  <circle cx="170" cy="211" r="6.5" fill="#5a3b28"/><circle cx="230" cy="211" r="6.5" fill="#5a3b28"/>
+  <circle cx="170" cy="211" r="3" fill="#1d120b"/><circle cx="230" cy="211" r="3" fill="#1d120b"/>
+  <circle cx="172.5" cy="208.5" r="2" fill="#fff"/><circle cx="232.5" cy="208.5" r="2" fill="#fff"/>
+  <path d="M152 210 Q170 197 188 209 M212 209 Q230 197 248 210" stroke="#2b1a10" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ </g>
+ <path id="sourcils" d="M150 190 Q170 181 189 189 M211 189 Q230 181 250 190" stroke="#3b2619" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+ <path d="M200 222 Q195 244 200 250 Q206 252 210 248" stroke="#c99478" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <ellipse cx="148" cy="248" rx="18" ry="11" fill="url(#joue)"/><ellipse cx="252" cy="248" rx="18" ry="11" fill="url(#joue)"/>
+ <path id="sourire" d="M180 272 Q200 284 220 272" stroke="#b5605a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+ <ellipse id="bouche" cx="200" cy="276" rx="11" ry="0" fill="#8e3b35"/>
+</svg></div>
+  <div class="comptoir" aria-hidden="true"><div class="comptoir__plateau"></div></div>
+  <div class="deco deco--1" aria-hidden="true"></div><div class="deco deco--2" aria-hidden="true"></div><div class="deco deco--plante" aria-hidden="true"></div>
+
+  <div id="bulle" class="bulle cache" aria-live="polite"></div>
+
+  <section id="rayon" class="rayon" aria-label="Le rayon conseil" hidden>
+    <div class="rayon__tete">
+      <p class="rayon__titre">Le rayon conseil · <span id="rayon-nom"></span></p>
+      <p class="rayon__aff" id="rayon-ici"></p>
+      <button type="button" class="rayon__fermer" aria-label="Fermer le rayon">✕</button>
+    </div>
+    <div class="rayon__planche"><div class="rayon__produits" id="rayon-produits"></div><div class="rayon__verre"></div></div>
+    <button type="button" class="rayon__tout" id="rayon-tout" hidden></button>
+    <p class="rayon__note">Parapharmacie uniquement, jamais de médicament. Lisez l'étiquette ; en cas de doute, demandez à l'équipe de la pharmacie.</p>
+  </section>
+
+  <div class="ctrl">
+    <div id="vous" class="vous"></div>
+    <div class="puces" id="puces"></div>
+    <form id="f" class="saisie" autocomplete="off">
+      <button id="micro" type="button" class="micro" title="Couper l'écoute" aria-label="Écoute du micro (activer ou couper)" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <label class="sr" for="q">Décrivez ce que vous ressentez</label>
+      <input id="q" placeholder="Décrivez ce que vous ressentez…" enterkeyhint="send" maxlength="600">
+      <button id="envoi" type="submit" class="envoi" aria-label="Envoyer">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg></button>
+    </form>
+    <div class="ctrl__bas">
+      <button type="button" class="lien-mini son" id="son" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ondes" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="barre" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Voix activée</span></button>
+      <button type="button" class="lien-mini" id="reset">↺ Nouvelle visite</button>
+      <button type="button" class="lien-mini" id="ouvrir">Ma réservation ›</button>
+    </div>
+  </div>
+  <p class="legal-scene">Pharmacienne virtuelle (IA) : conseils généraux, pas un avis médical. Urgence : <strong>15</strong> ou <strong>112</strong>.</p>
+</section>
+
+<aside id="tiroir" class="tiroir" aria-label="Ma réservation">
+  <button type="button" class="lien-mini" id="fermer">✕ Fermer</button>
+  <div id="panier"></div>
+  <h2 id="tiroir-titre-rayon">Le rayon conseil</h2>
+  <div id="tiroir-produits"><p class="petit">Parlez d'abord à la pharmacienne : elle vous proposera quelques produits de la pharmacie.</p></div>
+</aside>
+
+<div id="veille" class="veille" hidden role="button" tabindex="0" aria-label="Commencer">
+  <div class="veille__in"><p class="veille__nom" id="veille-nom"></p><h1>Une question sur un petit souci du quotidien ?</h1><p>Touchez l'écran pour parler à la pharmacienne virtuelle.</p><span class="veille__btn">Commencer</span></div>
+</div>
+
+<script>
+/* Chargement : configuration de la pharmacie → window.OFFICINE → pro.js → officine.js (identique au grand public, adapté) */
+(function () {
+  var q = new URLSearchParams(location.search);
+  var id = (q.get('p') || 'demo').replace(/[^a-z0-9\-]/gi, '');
+  var mode = q.get('mode') === 'borne' ? 'borne' : 'site';
+  var norm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe'); };
+  function charge(src) { return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.body.appendChild(s); }); }
+  fetch('../pharmacies/' + id + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (C) {
+    var api = q.get('api') || C.api || 'https://mypharma.victor-andre-wagner.workers.dev';
+    var groupes = {};
+    (C.catalogue || []).filter(function (p) { return p && p.nom && !p.medicament; }).forEach(function (p) {
+      var t = p.rayon || 'Conseillé pour vous', g = groupes[t] || (groupes[t] = { id: norm(t).replace(/[^a-z0-9]+/g, '-'), titre: t, mots: [], produits: [] });
+      (p.mots || []).forEach(function (m) { m = norm(m); if (m.length > 2 && g.mots.indexOf(m) < 0) g.mots.push(m); });
+      g.produits.push({ nom: p.nom, pour: p.pour || '', forme: p.forme || 'boite', c1: p.couleur || '#1f5c44', c2: p.couleur2 || '#ffffff',
+        photo: '', img: p.photo || '', emplacement: p.emplacement || '', marque: p.marque || '', ref: p.ref || '', marchand: C.nom || 'la pharmacie' });
+    });
+    window.OFFICINE = { pro: true, id: C.id || id, nom: C.nom || 'la pharmacie', telephone: C.telephone || '', api: api, borne: mode === 'borne',
+      cta: mode === 'borne' ? 'Ajouter à ma liste' : 'Réserver', reservation: C.reservation || {}, confidentialite: C.confidentialite || '',
+      inactivite: ((C.borne || {}).inactivite_s || 90) * 1000, suggestions: C.suggestions || [], couleur: C.couleur || '',
+      accueil: C.accueil || ('Bonjour, je suis la pharmacienne virtuelle de la ' + (C.nom || 'pharmacie') + '. Dites-moi ce qui vous amène : depuis quand, où, ce qui vous gêne.'),
+      rayons: Object.keys(groupes).map(function (k) { return groupes[k]; }) };
+    return charge('pro.js').then(function () { return charge('officine.js'); });
+  }).catch(function () {
+    document.getElementById('bulle').classList.remove('cache');
+    document.getElementById('bulle').textContent = "L'assistante n'est pas disponible pour le moment. L'équipe de la pharmacie peut vous renseigner.";
+  });
+})();
+</script>
+</body>
+</html>

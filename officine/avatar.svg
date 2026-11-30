@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="28 56 344 464" role="img" aria-label="Pharmacienne virtuelle (IA)">
+ <defs>
+  <linearGradient id="peau" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4d6c1"/><stop offset="1" stop-color="#e3b597"/></linearGradient>
+  <radialGradient id="joue" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ea9a8a" stop-opacity=".45"/><stop offset="1" stop-color="#ea9a8a" stop-opacity="0"/></radialGradient>
+  <linearGradient id="blouse" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6ebe8"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe5e1"/></linearGradient>
+  <linearGradient id="chev" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4a2f1f"/><stop offset=".6" stop-color="#2c1a10"/><stop offset="1" stop-color="#1e110a"/></linearGradient>
+  <linearGradient id="reflet" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7a5038" stop-opacity="0"/><stop offset=".5" stop-color="#8a5a3e" stop-opacity=".55"/><stop offset="1" stop-color="#7a5038" stop-opacity="0"/></linearGradient>
+ </defs>
+ <path d="M92 214 Q76 86 200 66 Q324 86 308 214 L322 372 Q200 340 78 372Z" fill="url(#chev)"/>
+ <path d="M36 520 Q42 382 200 350 Q358 382 364 520Z" fill="url(#blouse)"/>
+ <path d="M160 352 L200 428 L240 352 Q200 366 160 352Z" fill="#1f5c44"/>
+ <path d="M168 356 Q200 372 232 356" stroke="#2fd47c" stroke-width="3" fill="none" opacity=".7"/>
+ <path d="M148 360 L200 442 L126 474Z M252 360 L200 442 L274 474Z" fill="#f6f8f6" stroke="#dbe1dd"/>
+ <path d="M200 442 L200 520" stroke="#d5dbd7" stroke-width="2"/>
+ <circle cx="200" cy="470" r="3" fill="#cfd6d1"/><circle cx="200" cy="500" r="3" fill="#cfd6d1"/>
+ <path d="M84 440 Q90 470 110 488" stroke="#dbe1dd" stroke-width="2" fill="none"/>
+ <rect x="104" y="455" width="40" height="5" rx="2" fill="#1f5c44" transform="rotate(-8 124 457)"/>
+ <g transform="translate(258 438)"><rect width="72" height="26" rx="6" fill="#fff" stroke="#cdd5cf"/>
+  <rect x="6" y="7" width="12" height="12" rx="2" fill="#2fd47c"/><text x="44" y="17.5" font-size="10" font-weight="600" text-anchor="middle" fill="#1f5c44" font-family="Inter,sans-serif">IA</text></g>
+ <path d="M174 298 L174 360 Q200 374 226 360 L226 298Z" fill="url(#peau)"/>
+ <ellipse cx="200" cy="214" rx="78" ry="97" fill="url(#peau)"/>
+ <ellipse cx="122" cy="222" rx="10" ry="16" fill="#e8bd9f"/><ellipse cx="278" cy="222" rx="10" ry="16" fill="#e8bd9f"/>
+ <circle cx="122" cy="242" r="3.5" fill="#d8c08a"/><circle cx="278" cy="242" r="3.5" fill="#d8c08a"/>
+ <path d="M116 192 Q122 92 200 88 Q274 92 286 178 Q246 120 176 136 Q140 148 116 192Z" fill="url(#chev)"/>
+ <path d="M150 112 Q200 92 250 110" stroke="url(#reflet)" stroke-width="10" fill="none" stroke-linecap="round"/>
+ <g id="yeux">
+  <path d="M154 212 Q170 200 186 212 Q170 222 154 212Z" fill="#fff"/><path d="M214 212 Q230 200 246 212 Q230 222 214 212Z" fill="#fff"/>
+  <circle cx="170" cy="211" r="6.5" fill="#5a3b28"/><circle cx="230" cy="211" r="6.5" fill="#5a3b28"/>
+  <circle cx="170" cy="211" r="3" fill="#1d120b"/><circle cx="230" cy="211" r="3" fill="#1d120b"/>
+  <circle cx="172.5" cy="208.5" r="2" fill="#fff"/><circle cx="232.5" cy="208.5" r="2" fill="#fff"/>
+  <path d="M152 210 Q170 197 188 209 M212 209 Q230 197 248 210" stroke="#2b1a10" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ </g>
+ <path id="sourcils" d="M150 190 Q170 181 189 189 M211 189 Q230 181 250 190" stroke="#3b2619" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+ <path d="M200 222 Q195 244 200 250 Q206 252 210 248" stroke="#c99478" stroke-width="2" fill="none" stroke-linecap="round"/>
+ <ellipse cx="148" cy="248" rx="18" ry="11" fill="url(#joue)"/><ellipse cx="252" cy="248" rx="18" ry="11" fill="url(#joue)"/>
+ <path id="sourire" d="M180 272 Q200 284 220 272" stroke="#b5605a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+ <ellipse id="bouche" cx="200" cy="276" rx="11" ry="0" fill="#8e3b35"/>
+</svg>

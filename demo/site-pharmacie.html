@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Démo — site d'une pharmacie avec l'assistante My Pharma IA</title>
+<style>
+  body{margin:0;font-family:Georgia,serif;color:#24312b;background:#fbfaf6}
+  header{display:flex;align-items:center;justify-content:space-between;padding:18px 6vw;background:#fff;border-bottom:1px solid #e6e2d8}
+  header b{font-size:22px;color:#1f7a5a}nav a{margin-left:22px;color:#24312b;text-decoration:none;font-family:system-ui,sans-serif;font-size:15px}
+  .hero{padding:80px 6vw;background:linear-gradient(120deg,#e8f1ec,#fbfaf6)}.hero h1{font-size:44px;margin:0 0 12px;max-width:640px}.hero p{font-size:19px;max-width:560px;font-family:system-ui,sans-serif}
+  .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:40px 6vw}.cartes div{background:#fff;border:1px solid #e6e2d8;border-radius:12px;padding:20px;font-family:system-ui,sans-serif}
+  .bandeau{margin:0 6vw 40px;padding:14px 18px;border-radius:10px;background:#fff3cd;font-family:system-ui,sans-serif;font-size:14px}
+</style>
+</head>
+<body>
+<header><b>✚ Pharmacie des Tilleuls</b><nav><a href="#">Horaires</a><a href="#">Services</a><a href="#">Contact</a></nav></header>
+<section class="hero"><h1>Votre pharmacie de quartier</h1><p>Conseil, vaccination, click &amp; collect. Ouvert du lundi au samedi.</p></section>
+<div class="bandeau">Page de démonstration : pharmacie fictive. La pharmacienne virtuelle (en bas à droite) tourne en mode démo, sans réseau ; une ligne de code suffit à l’installer sur le vrai site d’une pharmacie.</div>
+<section class="cartes"><div><b>Vaccination</b><p>Sur rendez-vous.</p></div><div><b>Orthopédie</b><p>Conseil personnalisé.</p></div><div><b>Click &amp; collect</b><p>Réservez, venez chercher.</p></div></section>
+
+<!-- Installation de l'assistante : c'est tout. -->
+<script src="../mypharma-pro.js" data-config="demo" data-api="demo" defer></script>
+</body>
+</html>

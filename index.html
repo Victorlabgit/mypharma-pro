@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>My Pharma IA Pro — l'assistante conseil de votre officine</title>
+<meta name="description" content="Une assistante IA aux couleurs de votre officine, sur votre site et en borne : elle répond aux petits maux, oriente vers un médecin quand il le faut, et propose les produits de votre rayon.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M21 3h18v18h18v18H39v18H21V39H3V21h18z' fill='%2319c26b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#13241d; --officine:#0e6b4f; --led:#19c26b; --mineral:#eef2ef; --blouse:#dde8f0; --blanc:#fff; --gris:#5b6b63; --trait:#cfd9d3;
+  --display:"Bricolage Grotesque",system-ui,sans-serif; --texte:"Public Sans",system-ui,sans-serif;
+  --l:min(1180px,calc(100vw - 48px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+section[id]{scroll-margin-top:72px}
+body{margin:0;background:var(--mineral);color:var(--encre);font:17px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+a{color:var(--officine)}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px;border-radius:4px}
+.l{width:var(--l);margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
+h2{font-size:clamp(34px,4.4vw,56px);max-width:16ch}
+p{margin:0}
+.btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font:600 16px var(--texte);text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn--plein{background:var(--officine);color:#fff}.btn--plein:hover{background:#0b5a42}
+.btn--ligne{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}.btn--ligne:hover{background:#fff}
+.btn:active{transform:scale(.98)}
+
+/* en-tête */
+.tete{position:sticky;top:0;z-index:20;background:rgba(238,242,239,.86);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .2s}
+.tete.ombre{border-color:var(--trait)}
+.tete .l{display:flex;align-items:center;justify-content:space-between;height:72px}
+.marque{white-space:nowrap;display:flex;align-items:center;gap:10px;font:700 19px var(--display);color:var(--encre);text-decoration:none;letter-spacing:-.01em}
+.marque svg{width:22px;height:22px;color:var(--led)}
+.marque span{font-weight:500;color:var(--gris)}
+.tete nav{display:flex;align-items:center;gap:28px}
+.tete nav a:not(.btn){color:var(--encre);text-decoration:none;font-size:15px}
+.tete nav a:not(.btn):hover{color:var(--officine)}
+.tete .btn{padding:11px 20px;font-size:15px}
+
+/* hero */
+.hero{padding:72px 0 40px}
+.hero .l{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(44px,6.6vw,92px)}
+.hero p.chapo{font-size:21px;line-height:1.5;max-width:34em;margin:28px 0 36px;color:#2c3d35}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+
+/* croix LED */
+.croix{justify-self:center;width:min(380px,80vw);aspect-ratio:1;display:grid;grid-template-columns:repeat(15,1fr);gap:5px;padding:26px;background:var(--encre);border-radius:28px;box-shadow:0 30px 60px -30px rgba(19,36,29,.55)}
+.croix i{border-radius:50%;background:#1d342a;aspect-ratio:1}
+.croix i.on{background:var(--led);box-shadow:0 0 10px 1px rgba(25,194,107,.7);animation:allume .5s both;animation-delay:calc(var(--d) * 18ms)}
+@keyframes allume{from{background:#1d342a;box-shadow:none}60%{background:#8ff0bc}to{}}
+
+/* démo */
+.demo{padding:56px 0 96px}
+.demo-titre{max-width:none;margin-bottom:28px}
+.onglets{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+.onglets button{display:flex;align-items:center;gap:18px;text-align:left;border:0;border-radius:18px;padding:20px 24px;background:#fff;color:var(--encre);cursor:pointer;
+  box-shadow:inset 0 0 0 1.5px var(--trait);transition:background .2s,box-shadow .2s,transform .2s}
+.onglets button:hover{box-shadow:inset 0 0 0 2px var(--officine)}
+.onglets svg{width:44px;height:44px;flex:none;color:var(--officine)}
+.onglets b{display:block;font:800 24px/1.1 var(--display);letter-spacing:-.01em}
+.onglets small{display:block;margin-top:4px;font-size:15px;color:var(--gris)}
+.onglets button[aria-selected=true]{background:var(--encre);color:#fff;box-shadow:0 18px 40px -22px rgba(19,36,29,.7)}
+.onglets button[aria-selected=true] svg{color:var(--led);filter:drop-shadow(0 0 6px rgba(25,194,107,.6))}
+.onglets button[aria-selected=true] small{color:#b7c8bf}
+.scene{position:relative;border-radius:22px;background:var(--blouse);padding:40px;display:grid;place-items:center;min-height:640px}
+.navigateur{width:100%;max-width:1040px;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(19,36,29,.45)}
+.navigateur .barre{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;background:#f4f6f5;border-bottom:1px solid #e3e8e5}
+.navigateur .barre b{width:11px;height:11px;border-radius:50%;background:#d5dcd8}
+.navigateur .barre span{margin-left:14px;flex:1;max-width:360px;height:24px;border-radius:7px;background:#fff;font:13px/24px var(--texte);color:#7b8a83;padding:0 10px;box-shadow:inset 0 0 0 1px #e3e8e5}
+.navigateur iframe{display:block;width:100%;height:600px;border:0}
+.borne-vue{display:grid;grid-template-columns:auto minmax(0,380px);gap:64px;align-items:center;justify-content:center;width:100%}
+.totem{margin:0;display:flex;flex-direction:column;align-items:center;filter:drop-shadow(0 40px 40px rgba(19,36,29,.28))}
+.totem__tete{position:relative;padding:26px 16px 18px;border-radius:26px 26px 8px 8px;background:linear-gradient(90deg,#d9dfdc,#f7f9f8 40%,#e3e8e5);box-shadow:inset 0 0 0 1px #c5cdc8}
+.totem__cam{position:absolute;top:10px;left:50%;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#2b3631}
+.totem__ecran{width:302px;height:538px;overflow:hidden;border-radius:6px;background:#0f3326;box-shadow:0 0 0 6px #1a221e}
+.totem__ecran iframe{width:432px;height:768px;border:0;display:block;transform:scale(.6991);transform-origin:0 0}
+.totem__facade{width:334px;height:210px;margin-top:-2px;border-radius:8px 8px 4px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:0 26px;
+  background:linear-gradient(160deg,#1f7a5a,#0f4a36);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 -30px 40px rgba(0,0,0,.18)}
+.totem__facade svg{width:40px;height:40px;color:var(--led);filter:drop-shadow(0 0 8px rgba(25,194,107,.8))}
+.totem__facade b{font:700 21px var(--display);letter-spacing:-.01em}
+.totem__facade span{font-size:14px;opacity:.85;line-height:1.35}
+.totem__pied{width:400px;height:26px;margin-top:-2px;border-radius:6px 6px 50% 50%/6px 6px 100% 100%;background:linear-gradient(#cfd6d2,#9aa59f)}
+.borne-txt h3{font-size:30px;margin-bottom:14px}
+.borne-txt p{color:var(--gris);margin-bottom:20px}
+.borne-txt ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.borne-txt li{padding-left:22px;position:relative}
+.borne-txt li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--officine)}
+.scene [hidden]{display:none!important}
+.essai{margin-top:18px;font-size:15px;color:var(--gris)}
+
+
+/* borne : la scène d'officine */
+.scene:has(#v-borne:not([hidden])){padding:0;overflow:hidden;background:#e9e3d8}
+.borne-vue{position:relative;padding:60px 56px 44px;isolation:isolate}
+.salle{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.salle__mur{position:absolute;left:0;right:0;top:0;height:64%;background:linear-gradient(180deg,#f6f2eb,#ebe4d8)}
+.salle__etagere{position:absolute;top:9%;height:74%;display:flex;flex-direction:column;justify-content:space-between;padding:0 14px;
+  background:linear-gradient(90deg,#f2ede4,#fbf8f3 50%,#ece5d9);box-shadow:inset 0 0 0 1px #e2d9ca,0 10px 30px rgba(80,60,30,.08);filter:blur(1.6px) saturate(.92)}
+#et1{left:3%;width:30%}#et2{left:37%;width:22%}
+.salle__etagere .planche{height:20%;display:flex;align-items:flex-end;gap:7px;position:relative}
+.salle__etagere .planche:after{content:"";position:absolute;left:-14px;right:-14px;bottom:-6px;height:6px;background:linear-gradient(#e8dfcf,#c9bba2);box-shadow:0 5px 8px rgba(80,60,30,.15)}
+.salle__etagere i{display:block;border-radius:3px 3px 1px 1px;box-shadow:inset -3px 0 0 rgba(0,0,0,.07),inset 2px 0 0 rgba(255,255,255,.4)}
+.salle__croix{position:absolute;right:9%;top:10%;width:64px;fill:var(--led);filter:drop-shadow(0 0 10px var(--led)) drop-shadow(0 0 30px rgba(25,194,107,.55));animation:neonp 4s ease-in-out infinite}
+@keyframes neonp{0%,46%,54%,100%{opacity:1}48%{opacity:.6}51%{opacity:.85}}
+.salle__comptoir{position:absolute;right:4%;bottom:0;width:30%;height:34%;background:linear-gradient(180deg,#fdfbf7,#efe7da);border-radius:4px 4px 0 0;box-shadow:0 -6px 24px rgba(60,45,25,.1);filter:blur(.8px)}
+.salle__comptoir:before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:linear-gradient(#fff,#e6ddcf)}
+.salle__comptoir span{position:absolute;left:0;right:0;top:12px;height:3px;background:linear-gradient(90deg,transparent,var(--led),transparent);opacity:.6}
+.salle__sol{position:absolute;left:-20%;right:-20%;bottom:0;height:36%;transform-origin:top;transform:perspective(500px) rotateX(48deg);
+  background:repeating-linear-gradient(90deg,transparent 0 118px,rgba(120,110,95,.16) 118px 120px),repeating-linear-gradient(0deg,transparent 0 118px,rgba(120,110,95,.16) 118px 120px),linear-gradient(#e4ddd1,#d6cdbf)}
+.salle__lumiere{position:absolute;left:12%;top:-10%;width:46%;height:110%;background:radial-gradient(ellipse at 50% 30%,rgba(255,252,240,.75),transparent 60%);pointer-events:none}
+.salle__plante{position:absolute;left:2%;bottom:6%;width:90px;height:170px;filter:blur(.6px)}
+.salle__plante:before{content:"";position:absolute;bottom:0;left:22px;width:46px;height:58px;border-radius:4px 4px 10px 10px;background:#efe9df;box-shadow:inset 0 0 0 1px #cfc6b6}
+.salle__plante:after{content:"";position:absolute;bottom:52px;left:0;width:90px;height:118px;background:radial-gradient(ellipse at 30% 70%,#5f8f6f 0 30%,transparent 31%),radial-gradient(ellipse at 70% 55%,#4f7f60 0 30%,transparent 31%),radial-gradient(ellipse at 50% 22%,#6c9c7b 0 26%,transparent 27%)}
+.totem{position:relative;filter:drop-shadow(0 30px 30px rgba(40,30,20,.25))}
+.totem__ombre{position:absolute;left:50%;bottom:-16px;width:480px;height:44px;margin-left:-240px;border-radius:50%;background:radial-gradient(rgba(40,30,20,.38),transparent 68%);z-index:-1}
+.borne-txt{background:rgba(255,255,255,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-radius:20px;padding:30px 30px 32px;box-shadow:0 20px 50px -30px rgba(40,30,20,.45)}
+@media (prefers-reduced-motion:reduce){.salle__croix{animation:none}}
+@media (max-width:960px){.onglets{grid-template-columns:1fr}.onglets button{padding:16px 18px}.onglets b{font-size:20px}.borne-vue{padding:32px 16px}.salle__comptoir,.salle__croix{display:none}}
+
+/* parcours client */
+.parcours{padding:96px 0;background:#fff}
+.parcours h2{margin-bottom:56px}
+.etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:e}
+.etapes li{counter-increment:e;padding:0 28px 0 0;border-top:2px solid var(--encre);padding-top:22px}
+.etapes li::before{content:counter(e);display:block;font:800 44px/1 var(--display);color:var(--officine);margin-bottom:18px}
+.etapes h3{font-size:22px;letter-spacing:-.01em;margin-bottom:10px}
+.etapes p{color:var(--gris);font-size:16px}
+
+/* engagements */
+.officine{padding:110px 0}
+.officine .l{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
+.officine .intro p{margin-top:24px;color:var(--gris);font-size:19px;max-width:26em}
+.engagements{margin:0;padding:0;list-style:none}
+.engagements li{display:grid;grid-template-columns:28px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--trait)}
+.engagements li:first-child{padding-top:4px}
+.engagements svg{width:24px;height:24px;color:var(--officine);margin-top:3px}
+.engagements b{display:block;font:700 21px/1.25 var(--display);letter-spacing:-.01em;margin-bottom:6px}
+.engagements span{color:var(--gris)}
+
+/* groupements */
+.reseau{background:var(--encre);color:#e6efe9;padding:110px 0;position:relative;overflow:hidden}
+.reseau h2{color:#fff;max-width:14ch}
+.reseau .l{display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.reseau .intro p{margin-top:24px;font-size:19px;color:#b7c8bf;max-width:25em}
+.reseau dl{margin:0;display:grid;gap:34px}
+.reseau dt{font:700 22px var(--display);color:#fff;margin-bottom:6px;display:flex;align-items:center;gap:12px}
+.reseau dt::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led);flex:none}
+.reseau dd{margin:0 0 0 22px;color:#b7c8bf}
+.carte-reseau{position:absolute;right:-60px;bottom:-60px;width:420px;opacity:.13;pointer-events:none}
+
+/* installation */
+.installer{padding:110px 0}
+.installer .l{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.installer h2{grid-column:1/-1;margin-bottom:28px}
+.bloc{background:#fff;border-radius:20px;padding:36px;box-shadow:inset 0 0 0 1px var(--trait)}
+.bloc h3{font-size:26px;margin-bottom:12px}
+.bloc>p{color:var(--gris);margin-bottom:22px}
+pre{margin:0;padding:20px 22px;border-radius:12px;background:var(--encre);color:#cfe9db;font:14px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;word-break:break-all}
+pre em{font-style:normal;color:var(--led)}
+.bloc ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.bloc li{padding-left:22px;position:relative}
+.bloc li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--officine)}
+
+/* contact */
+.contact{padding:110px 0 120px;background:var(--blouse)}
+.contact .l{display:grid;grid-template-columns:.85fr 1.15fr;gap:72px;align-items:start}
+.contact .intro p{margin-top:24px;font-size:19px;color:#3b4c44;max-width:24em}
+.contact .intro a{font-weight:600}
+form{background:#fff;border-radius:22px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:20px 18px;box-shadow:0 30px 60px -40px rgba(19,36,29,.4)}
+label{display:grid;gap:7px;font-size:15px;font-weight:600}
+label.plein{grid-column:1/-1}
+input,select,textarea{font:16px var(--texte);color:var(--encre);border:1.5px solid var(--trait);border-radius:12px;padding:13px 14px;background:#fff;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--officine);box-shadow:0 0 0 4px rgba(14,107,79,.12)}
+textarea{min-height:110px;resize:vertical}
+.choix{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.choix legend{font-size:15px;font-weight:600;margin-bottom:8px;padding:0}
+.choix label{display:inline-flex;font-weight:500;cursor:pointer}
+.choix input{position:absolute;opacity:0;width:1px;height:1px}
+.choix span{padding:10px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--trait);background:#fff}
+.choix input:checked+span{background:var(--encre);color:#fff;box-shadow:none}
+.choix input:focus-visible+span{outline:3px solid var(--led);outline-offset:2px}
+form .bas{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:6px}
+form .bas small{color:var(--gris);font-size:13px;max-width:30em}
+.merci{grid-column:1/-1;padding:16px 18px;border-radius:12px;background:#e3f6ec;color:#155c3c}
+
+footer{padding:36px 0;background:var(--encre);color:#93a79c;font-size:14px}
+footer .l{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:#cfe0d6}
+
+@media (max-width:960px){
+  .hero .l,.officine .l,.reseau .l,.installer .l,.contact .l{grid-template-columns:1fr;gap:44px}
+  .croix{width:min(280px,70vw);order:-1;justify-self:start}
+  .etapes{grid-template-columns:1fr 1fr;gap:40px 0}
+  .scene{padding:16px;min-height:0}
+  .borne-vue{grid-template-columns:1fr;gap:36px;justify-items:center}
+  .tete nav a:not(.btn){display:none}
+  .tete .btn{padding:10px 16px;font-size:14px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .etapes{grid-template-columns:1fr}
+  form{grid-template-columns:1fr;padding:26px}
+  .navigateur iframe{height:560px}
+  .totem{transform:scale(.82);transform-origin:top center;margin-bottom:-150px}
+  .bloc{padding:26px}
+}
+@media (prefers-reduced-motion:reduce){.croix i.on{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="tete" id="haut">
+  <div class="l">
+    <a class="marque" href="#haut"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 3h18v18h18v18H39v18H21V39H3V21h18z" fill="currentColor"/></svg>My Pharma IA <span>Pro</span></a>
+    <nav aria-label="Navigation">
+      <a href="#demo">Démo</a><a href="#officine">Officines</a><a href="#reseau">Groupements</a><a href="#installer">Installation</a>
+      <a class="btn btn--plein" href="#contact">Demander une démo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="l">
+    <div>
+      <h1>Le conseil de votre officine, même rideau baissé.</h1>
+      <p class="chapo">Une assistante IA à vos couleurs, sur votre site et en borne dans l’officine. Elle répond aux petits maux du quotidien, dit quand consulter, et propose les produits de votre rayon, pas ceux d’un site concurrent.</p>
+      <div class="actions"><a class="btn btn--plein" href="#demo">Essayer la démo</a><a class="btn btn--ligne" href="#contact">Parler de votre réseau</a></div>
+    </div>
+    <div class="croix" id="croix" role="img" aria-label="Croix verte de pharmacie"></div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+  <div class="l">
+    <h2 class="demo-titre">Essayez-la comme vos patients.</h2>
+    <div class="onglets" role="tablist" aria-label="Choisir la démo">
+      <button role="tab" aria-selected="true" aria-controls="v-site" id="t-site">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="4" y="8" width="40" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="3"/><path d="M4 16h40" stroke="currentColor" stroke-width="3"/><circle cx="36" cy="30" r="5" fill="currentColor"/></svg>
+        <span><b>Sur votre site</b><small>La pharmacienne en bas de chaque page</small></span></button>
+      <button role="tab" aria-selected="false" aria-controls="v-borne" id="t-borne">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="14" y="3" width="20" height="30" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M17 33h14v9H17z" fill="currentColor"/><path d="M10 45h28" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
+        <span><b>En officine</b><small>La borne totem tactile, dans votre espace de vente</small></span></button>
+    </div>
+    <div class="scene">
+      <div class="navigateur" id="v-site" role="tabpanel" aria-labelledby="t-site">
+        <div class="barre"><b></b><b></b><b></b><span>pharmacie-des-tilleuls.fr</span></div>
+        <iframe title="Démo : site d'une pharmacie avec l'assistante" src="demo/site-pharmacie.html" loading="lazy"></iframe>
+      </div>
+      <div id="v-borne" class="borne-vue" role="tabpanel" aria-labelledby="t-borne" hidden>
+        <div class="salle" aria-hidden="true">
+          <div class="salle__mur"><div class="salle__etagere" id="et1"></div><div class="salle__etagere" id="et2"></div>
+            <svg class="salle__croix" viewBox="0 0 60 60"><path d="M21 3h18v18h18v18H39v18H21V39H3V21h18z"/></svg>
+            <div class="salle__comptoir"><span></span></div></div>
+          <div class="salle__sol"></div><div class="salle__lumiere"></div><div class="salle__plante"></div>
+        </div>
+        <figure class="totem">
+          <div class="totem__tete"><span class="totem__cam" aria-hidden="true"></span>
+            <div class="totem__ecran"><iframe title="Démo : borne en officine" data-src="officine/?p=demo&amp;mode=borne&amp;api=demo" allow="microphone; autoplay"></iframe></div></div>
+          <div class="totem__facade" aria-hidden="true">
+            <svg viewBox="0 0 60 60"><path d="M21 3h18v18h18v18H39v18H21V39H3V21h18z" fill="currentColor"/></svg>
+            <b>Pharmacie des Tilleuls</b><span>Une question ? Demandez à la pharmacienne virtuelle</span></div>
+          <div class="totem__pied" aria-hidden="true"></div>
+          <div class="totem__ombre" aria-hidden="true"></div>
+        </figure>
+        <div class="borne-txt">
+          <h3>Une borne totem dans l’officine</h3>
+          <p>Écran tactile vertical de 22 pouces, sur pied, avec une façade aimantée à l’image de la pharmacie ou du groupement.</p>
+          <ul>
+            <li>La même pharmacienne qu’en ligne, avec la voix</li>
+            <li>L’emplacement de chaque produit en rayon</li>
+            <li>Un code à donner au comptoir, puis tout s’efface</li>
+            <li>Votre propre écran, ou une borne fournie à la demande</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <p class="essai" id="essai">Cliquez sur le visage de la pharmacienne en bas à droite du site, puis sur une suggestion. Pharmacie fictive, réponses de démonstration.</p>
+  </div>
+</section>
+
+<section class="parcours" aria-labelledby="h-parcours">
+  <div class="l">
+    <h2 id="h-parcours">Du « j’ai mal où ? » au comptoir.</h2>
+    <ol class="etapes">
+      <li><h3>Le patient décrit</h3><p>À l’écrit ou à la voix, sur le site à 23 h ou sur la borne en attendant son tour.</p></li>
+      <li><h3>L’assistante oriente</h3><p>Bons réflexes, signes qui doivent alerter, et un niveau clair : situation courante, conseil au comptoir, médecin ou 15.</p></li>
+      <li><h3>Votre rayon répond</h3><p>Elle propose les produits que vous avez choisis, avec leur emplacement en officine.</p></li>
+      <li><h3>Il vient chez vous</h3><p>Réservation avec rappel de l’équipe depuis le site, ou code à donner au comptoir depuis la borne.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="officine" id="officine" aria-labelledby="h-officine">
+  <div class="l">
+    <div class="intro">
+      <h2 id="h-officine">Vous gardez la main sur le conseil.</h2>
+      <p>L’assistante prolonge votre comptoir. Elle ne remplace ni l’équipe, ni l’acte pharmaceutique.</p>
+    </div>
+    <ul class="engagements">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h18M5 9V20h14V9M9 13h6"/></svg><div><b>Votre catalogue, vos marques</b><span>Vous choisissez les produits proposés, leur emplacement en rayon et l’affichage des prix. Aucune vente n’est renvoyée vers une parapharmacie en ligne.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><div><b>Des garde-fous de santé</b><span>Jamais de médicament dans le catalogue, pas de diagnostic, renvoi vers le médecin dès qu’un signe l’impose, et le 15 ou le 112 en cas d’urgence.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>Une IA qui le dit</b><span>Elle se présente comme une intelligence artificielle, sans prénom ni blouse, et ne se fait jamais passer pour un pharmacien.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><div><b>Des questions qui restent privées</b><span>Une réservation transmet un prénom, un téléphone et des produits, jamais la question de santé. La borne s’efface seule après chaque patient.</span></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="reseau" id="reseau" aria-labelledby="h-reseau">
+  <svg class="carte-reseau" viewBox="0 0 200 200" aria-hidden="true"><g fill="#19c26b"><circle cx="40" cy="50" r="4"/><circle cx="90" cy="30" r="4"/><circle cx="150" cy="60" r="4"/><circle cx="70" cy="110" r="4"/><circle cx="130" cy="120" r="4"/><circle cx="100" cy="170" r="4"/><circle cx="170" cy="150" r="4"/></g><g stroke="#19c26b" stroke-width="1"><path d="M40 50L90 30L150 60L130 120L100 170M70 110L130 120L170 150M40 50L70 110"/></g></svg>
+  <div class="l">
+    <div class="intro">
+      <h2 id="h-reseau">Pensée pour un réseau entier.</h2>
+      <p>Pour un groupement, c’est un service de plus à offrir à vos adhérents, déployé une fois, à votre image.</p>
+    </div>
+    <dl>
+      <div><dt>Aux couleurs du groupement</dt><dd>Logo, teinte et ton communs ; chaque officine garde son nom, son téléphone et ses horaires.</dd></div>
+      <div><dt>Un catalogue réseau, ajusté par officine</dt><dd>Vos gammes et vos marques partenaires en base commune ; chaque titulaire retire ou ajoute ce qu’il a en rayon.</dd></div>
+      <div><dt>Site et borne, au choix de chaque adhérent</dt><dd>Le widget sur le site de l’officine, la borne totem sur son propre écran ou fournie à la demande.</dd></div>
+      <div><dt>Un interlocuteur pour tout le réseau</dt><dd>Mise en place, formation des équipes et suivi assurés pour l’ensemble des officines.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="installer" id="installer" aria-labelledby="h-installer">
+  <div class="l">
+    <h2 id="h-installer">En place en une journée.</h2>
+    <div class="bloc">
+      <h3>Sur le site de l’officine</h3>
+      <p>Une ligne à coller, ou à transmettre à votre prestataire web. Le visage de la pharmacienne apparaît en bas de toutes les pages.</p>
+<pre>&lt;script src="https://pro.mypharmaia.com/mypharma-pro.js"
+  data-config="<em>votre-officine</em>" defer&gt;&lt;/script&gt;</pre>
+    </div>
+    <div class="bloc">
+      <h3>En borne dans l’officine</h3>
+      <p>Une borne totem tactile, ou n’importe quel écran tactile en mode kiosque.</p>
+      <ul>
+        <li>Borne totem 22 pouces fournie à la demande, ou votre propre écran</li>
+        <li>Écran d’accueil à votre nom, effacement automatique après chaque patient</li>
+        <li>Emplacement des produits en rayon et code à donner au comptoir</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact">
+  <div class="l">
+    <div class="intro">
+      <h2 id="h-contact">Voyons-la dans votre officine.</h2>
+      <p>Dites-nous qui vous êtes : nous préparons une démo avec votre nom, vos couleurs et quelques produits de votre rayon.</p>
+      <p>Ou écrivez directement à <a href="mailto:contact@mypharmaia.com">contact@mypharmaia.com</a>.</p>
+    </div>
+    <form id="f" novalidate>
+      <fieldset class="choix"><legend>Vous êtes</legend>
+        <label><input type="radio" name="profil" value="Titulaire d'officine" checked><span>Titulaire d’officine</span></label>
+        <label><input type="radio" name="profil" value="Groupement ou enseigne"><span>Groupement ou enseigne</span></label>
+        <label><input type="radio" name="profil" value="Laboratoire"><span>Laboratoire</span></label>
+      </fieldset>
+      <label>Nom<input name="nom" required autocomplete="name"></label>
+      <label>Officine ou structure<input name="structure" required autocomplete="organization"></label>
+      <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>Téléphone<input name="tel" type="tel" autocomplete="tel"></label>
+      <label class="plein">Nombre d’officines<select name="taille"><option>1</option><option>2 à 10</option><option>11 à 100</option><option>Plus de 100</option></select></label>
+      <label class="plein">Votre message (facultatif)<textarea name="message" placeholder="Site, borne, ou les deux ? Date d’ouverture d’un nouveau point de vente ?"></textarea></label>
+      <div class="bas"><small>Vos coordonnées servent uniquement à vous recontacter au sujet de cette demande.</small><button class="btn btn--plein">Demander une démo</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="l"><span>My Pharma IA Pro, l’assistante conseil des officines.</span><span><a href="https://mypharmaia.com/mentions-legales.html">Mentions légales</a> &nbsp; <a href="https://mypharmaia.com/confidentialite.html">Confidentialité</a> &nbsp; <a href="mailto:contact@mypharmaia.com">contact@mypharmaia.com</a></span></div></footer>
+
+<script>
+/* Croix LED : grille 15×15, la croix s'allume une fois, du centre vers les bras. */
+(function () {
+  var c = document.getElementById('croix'), n = 15, h = '';
+  for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
+    var dedans = (x >= 5 && x <= 9 && y >= 1 && y <= 13) || (y >= 5 && y <= 9 && x >= 1 && x <= 13);
+    var d = Math.abs(x - 7) + Math.abs(y - 7);
+    h += '<i' + (dedans ? ' class="on" style="--d:' + d * 3 + '"' : '') + '></i>';
+  }
+  c.innerHTML = h;
+})();
+/* Étagères de la scène d'officine (couleurs de parapharmacie, aléatoire stable) */
+(function () {
+  var g = 11, a = function () { return (g = (g * 9301 + 49297) % 233280) / 233280; };
+  var T = ['#e8f1ec', '#f4e7d7', '#dfe8f1', '#f6dedb', '#ffffff', '#e9e2f2', '#d6ebe1', '#f1ecd2', '#cfe3ef', '#f3d9c4'];
+  ['et1', 'et2'].forEach(function (id) {
+    var m = document.getElementById(id), n = id === 'et1' ? 12 : 9, h = '';
+    for (var s = 0; s < 4; s++) { h += '<div class="planche">'; for (var b = 0; b < n; b++) h += '<i style="width:' + (12 + a() * 12).toFixed(0) + 'px;height:' + (40 + a() * 52).toFixed(0) + '%;background:' + T[Math.floor(a() * T.length)] + '"></i>'; h += '</div>'; }
+    m.innerHTML = h;
+  });
+})();
+/* En-tête : filet au défilement */
+(function () { var t = document.querySelector('.tete'); addEventListener('scroll', function () { t.classList.toggle('ombre', scrollY > 10); }, { passive: true }); })();
+/* Onglets de démo */
+(function () {
+  var tabs = document.querySelectorAll('[role=tab]'), essai = document.getElementById('essai');
+  var textes = { 't-site': 'Cliquez sur le visage de la pharmacienne en bas à droite du site, puis sur une suggestion. Pharmacie fictive, réponses de démonstration.',
+                 't-borne': 'Touchez l’écran de la borne, puis une suggestion. Ajoutez un produit et ouvrez « Ma liste » pour voir le code comptoir. Pharmacie fictive, réponses de démonstration.' };
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (u) { var on = u === t; u.setAttribute('aria-selected', on); document.getElementById(u.getAttribute('aria-controls')).hidden = !on; });
+      var f = document.querySelector('#' + t.getAttribute('aria-controls') + ' iframe[data-src]');
+      if (f && !f.src) f.src = f.dataset.src;
+      essai.textContent = textes[t.id];
+    });
+  });
+})();
+/* Formulaire : prépare un e-mail à contact@ (pas de serveur pour l'instant). */
+(function () {
+  var f = document.getElementById('f');
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    var d = new FormData(f);
+    var corps = ['Profil : ' + d.get('profil'), 'Nom : ' + d.get('nom'), 'Structure : ' + d.get('structure'), 'E-mail : ' + d.get('email'), 'Téléphone : ' + (d.get('tel') || '—'), 'Officines : ' + d.get('taille'), '', d.get('message') || ''].join('\n');
+    location.href = 'mailto:contact@mypharmaia.com?subject=' + encodeURIComponent('Demande de démo Pro : ' + d.get('structure')) + '&body=' + encodeURIComponent(corps);
+    if (!f.querySelector('.merci')) { var m = document.createElement('p'); m.className = 'merci'; m.setAttribute('role', 'status'); m.textContent = 'Votre messagerie s’ouvre avec la demande pré-remplie : il ne reste qu’à l’envoyer.'; f.appendChild(m); }
+  });
+})();
+</script>
+</body>
+</html>
