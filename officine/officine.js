@@ -161,7 +161,7 @@
     rayonCourant = r;
     $('rayon-nom').textContent = r.titre;
     $('rayon-produits').innerHTML = r.produits.slice(0, 4).map(p =>
-      (window.__proProduit ? window.__proProduit(p, objet3d(p)) : '')).join('');
+      `<a class="prod" href="#" data-ajout="${esc(p.nom)}">${objet3d(p)}<span class="prod__nom">${esc(p.nom)}</span><span class="prod__pour">${esc(CFG.borne && p.emplacement ? '📍 ' + p.emplacement : p.pour)}</span><span class="prod__cta">${esc(CFG.cta)} ›</span></a>`).join('');
     const tout = $('rayon-tout');
     if (r.produits.length > 4) { tout.hidden = false; tout.textContent = `Voir tout le rayon (${r.produits.length} produits) ›`; } else tout.hidden = true;
     rayon.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => rayon.classList.add('ouvert')));

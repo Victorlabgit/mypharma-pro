@@ -184,24 +184,6 @@
       "couleur": "#9cc7e0",
       "rayon": "Bébé",
       "forme": "tube"
-    },
-    {
-      "nom": "Pastilles pour la gorge",
-      "marque": "",
-      "pour": "Médicament sans ordonnance, sur conseil du pharmacien",
-      "mots": [
-        "gorge",
-        "pastilles",
-        "avaler",
-        "voix"
-      ],
-      "emplacement": "Comptoir",
-      "couleur": "#7b9bd1",
-      "rayon": "Gorge et voix",
-      "forme": "boite",
-      "medicament": true
     }
-  ],
-  "type": "officine",
-  "vente_medicaments_en_ligne": false
+  ]
 }

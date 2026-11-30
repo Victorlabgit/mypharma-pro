@@ -27,7 +27,7 @@
       else if (a(['nez', 'rhume', 'enrhum', 'mouch'])) r = { niveau: 'vert', message: "Un rhume guérit en général seul en une semaine environ. Lavez-vous le nez plusieurs fois par jour, buvez régulièrement et aérez la pièce.", conseil: "Consultez si la fièvre dure plus de 3 jours, si vous avez mal aux oreilles ou si cela ne s'améliore pas.", parapharmacie: ["spray d'eau de mer", 'mouchoirs extra-doux'] };
       else if (a(['soleil', 'solaire', 'bronz'])) r = { niveau: 'vert', message: "Évitez le soleil entre 12 h et 16 h, couvrez-vous et appliquez une protection solaire toutes les 2 heures et après chaque baignade.", conseil: "Un coup de soleil avec cloques, fièvre, ou chez un jeune enfant, doit être montré à un professionnel de santé.", parapharmacie: ['crème solaire', 'lait après-soleil'] };
       else if (a(['bebe', 'fesses rouges', 'nourrisson', 'couche'])) r = { niveau: 'orange', message: "Pour les fesses rouges : changez souvent la couche, nettoyez en douceur, séchez sans frotter et laissez à l'air quand c'est possible.", conseil: "Pour un nourrisson, demandez toujours conseil au comptoir. Consultez si les rougeurs s'étendent, suintent ou s'accompagnent de fièvre.", parapharmacie: ['liniment oléo-calcaire', 'crème pour le change'] };
-      else if (a(['gorge', 'toux', 'tousse', 'voix'])) r = { niveau: 'vert', message: "Buvez souvent, plutôt chaud, reposez votre voix et humidifiez l'air de la chambre. Évitez la fumée.", conseil: "Consultez si vous avez du mal à avaler, une fièvre élevée, ou si cela dure plus d'une semaine.", produits: ['pastilles pour la gorge'], parapharmacie: ['miel de thym', 'tisane thym-citron', 'pastilles pour la gorge'] };
+      else if (a(['gorge', 'toux', 'tousse', 'voix'])) r = { niveau: 'vert', message: "Buvez souvent, plutôt chaud, reposez votre voix et humidifiez l'air de la chambre. Évitez la fumée.", conseil: "Consultez si vous avez du mal à avaler, une fièvre élevée, ou si cela dure plus d'une semaine.", parapharmacie: ['miel de thym', 'tisane thym-citron'] };
       else r = { niveau: 'question', message: "Pouvez-vous m'en dire un peu plus : depuis quand, où exactement, et qu'est-ce qui vous gêne le plus ?" };
       return new Promise(function (ok) { setTimeout(function () { ok({ text: JSON.stringify(r) }); }, 900); });
     };
@@ -36,15 +36,6 @@
   // ---------- produits
   var TOUS = []; C.rayons.forEach(function (r) { r.produits.forEach(function (p) { if (!TOUS.some(function (q) { return q.nom === p.nom; })) TOUS.push(p); }); });
   var panier = [];
-  // Un médicament sans ordonnance se réserve en ligne seulement si l'officine y est autorisée (ARS) ; en borne, il va sur la liste du comptoir.
-  var reservable = function (p) { return !p.medicament || BORNE || C.medEnLigne; };
-  var badge = function (p) { return p.medicament ? '<span class="prod__med">Médicament</span>' : ''; };
-  window.__proProduit = function (p, visuel) {
-    var pour = esc(BORNE && p.emplacement ? '📍 ' + p.emplacement : p.pour);
-    if (!reservable(p)) return '<div class="prod prod--comptoir">' + visuel + badge(p) + '<span class="prod__nom">' + esc(p.nom) + '</span><span class="prod__pour">' + pour + '</span><span class="prod__cta">À demander au comptoir</span></div>';
-    return '<a class="prod" href="#" data-ajout="' + esc(p.nom) + '">' + visuel + badge(p) + '<span class="prod__nom">' + esc(p.nom) + '</span><span class="prod__pour">' + pour + '</span><span class="prod__cta">' + esc(C.cta) + ' ›</span></a>';
-  };
-  if (C.parapharmacie) $('rayon-note').textContent = 'Parapharmacie : aucun médicament. Lisez l’étiquette ; en cas de doute, demandez conseil en magasin.';
   var dans = function (nom) { return panier.some(function (p) { return p.nom === nom; }); };
   var CTA = BORNE ? 'Ma liste' : 'Ma réservation';
 
@@ -52,8 +43,8 @@
     $('tiroir-titre-rayon').textContent = 'Le rayon conseil : ' + r.titre;
     $('tiroir-produits').innerHTML = '<div class="liste">' + r.produits.map(function (p) {
       return '<div class="ligne">' + (p.img ? '<img class="vignette" src="' + esc(p.img) + '" alt="" loading="lazy">' : '<span class="vignette vignette--c" style="background:' + esc(p.c1) + '"></span>') +
-        '<span class="liste__txt">' + esc(p.nom) + (p.medicament ? ' <span class="prod__med">Médicament</span>' : '') + '<br><small>' + esc(BORNE && p.emplacement ? '📍 ' + p.emplacement : p.pour) + '</small></span>' +
-        (reservable(p) ? '<button type="button" class="mini-ajout' + (dans(p.nom) ? ' ok' : '') + '" data-ajout="' + esc(p.nom) + '">' + (dans(p.nom) ? '✓' : '+') + '</button>' : '<small class="comptoir">Au comptoir</small>') + '</div>';
+        '<span class="liste__txt">' + esc(p.nom) + '<br><small>' + esc(BORNE && p.emplacement ? '📍 ' + p.emplacement : p.pour) + '</small></span>' +
+        '<button type="button" class="mini-ajout' + (dans(p.nom) ? ' ok' : '') + '" data-ajout="' + esc(p.nom) + '">' + (dans(p.nom) ? '✓' : '+') + '</button></div>';
     }).join('') + '</div>';
   };
 
@@ -87,10 +78,9 @@
       if (etat === 'envoye') { z.innerHTML = titre + '<p class="merci">C’est envoyé ✓ La ' + esc(C.nom) + ' vous rappelle dès que votre commande est prête.</p>'; return; }
       if (etat === 'erreur') { z.innerHTML = titre + '<p class="petit">Envoi impossible pour le moment. ' + (C.telephone ? 'Appelez la pharmacie au ' + esc(C.telephone) + '.' : 'Réessayez dans un instant.') + '</p>'; return; }
       if (!panier.length) { z.innerHTML = titre + '<p class="petit">Votre liste est vide. Touchez « ' + esc(C.cta) + ' » sous un produit du rayon.</p>'; return; }
-      var med = panier.some(function (p) { return p.medicament; }) ? '<p class="petit med-note">Les médicaments de votre liste sont délivrés après validation par le pharmacien' + (BORNE ? ', au comptoir.' : '.') + '</p>' : '';
       var liste = '<ul class="panier">' + panier.map(function (p) {
-        return '<li><span>' + esc(p.nom) + (p.medicament ? ' <span class="prod__med">Médicament</span>' : '') + (BORNE && p.emplacement ? '<small>📍 ' + esc(p.emplacement) + '</small>' : '') + '</span><button type="button" class="retirer" data-ajout="' + esc(p.nom) + '" aria-label="Retirer ' + esc(p.nom) + '">✕</button></li>';
-      }).join('') + '</ul>' + med;
+        return '<li><span>' + esc(p.nom) + (BORNE && p.emplacement ? '<small>📍 ' + esc(p.emplacement) + '</small>' : '') + '</span><button type="button" class="retirer" data-ajout="' + esc(p.nom) + '" aria-label="Retirer ' + esc(p.nom) + '">✕</button></li>';
+      }).join('') + '</ul>';
       if (BORNE) {
         z.innerHTML = titre + liste + '<p class="code">Code à donner au comptoir <b>' + code() + '</b></p><p class="petit">Vous pouvez aussi prendre l’écran en photo. Rien n’est enregistré : tout s’efface après votre passage.</p><button type="button" class="btn" id="terminer">Terminer et effacer</button>';
         $('terminer').addEventListener('click', remiseAZero);

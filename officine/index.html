@@ -69,7 +69,7 @@
     </div>
     <div class="rayon__planche"><div class="rayon__produits" id="rayon-produits"></div><div class="rayon__verre"></div></div>
     <button type="button" class="rayon__tout" id="rayon-tout" hidden></button>
-    <p class="rayon__note" id="rayon-note">Jamais de médicament sur ordonnance. Médicaments sans ordonnance : délivrés après conseil du pharmacien, lisez la notice.</p>
+    <p class="rayon__note">Parapharmacie uniquement, jamais de médicament. Lisez l'étiquette ; en cas de doute, demandez à l'équipe de la pharmacie.</p>
   </section>
 
   <div class="ctrl">
@@ -114,19 +114,15 @@
   fetch('../pharmacies/' + id + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (C) {
     var api = q.get('api') || C.api || 'https://mypharma.victor-andre-wagner.workers.dev';
     var groupes = {};
-    var para = C.type === 'parapharmacie';
-    // Jamais de médicament sur ordonnance ; aucun médicament du tout en parapharmacie (monopole officinal).
-    (C.catalogue || []).filter(function (p) { return p && p.nom && !p.ordonnance && !(para && p.medicament); }).forEach(function (p) {
+    (C.catalogue || []).filter(function (p) { return p && p.nom && !p.medicament; }).forEach(function (p) {
       var t = p.rayon || 'Conseillé pour vous', g = groupes[t] || (groupes[t] = { id: norm(t).replace(/[^a-z0-9]+/g, '-'), titre: t, mots: [], produits: [] });
       (p.mots || []).forEach(function (m) { m = norm(m); if (m.length > 2 && g.mots.indexOf(m) < 0) g.mots.push(m); });
       g.produits.push({ nom: p.nom, pour: p.pour || '', forme: p.forme || 'boite', c1: p.couleur || '#1f5c44', c2: p.couleur2 || '#ffffff',
-        photo: '', img: p.photo || '', emplacement: p.emplacement || '', marque: p.marque || '', ref: p.ref || '', marchand: C.nom || 'la pharmacie', medicament: !!p.medicament });
+        photo: '', img: p.photo || '', emplacement: p.emplacement || '', marque: p.marque || '', ref: p.ref || '', marchand: C.nom || 'la pharmacie' });
     });
     window.OFFICINE = { pro: true, id: C.id || id, nom: C.nom || 'la pharmacie', telephone: C.telephone || '', api: api, borne: mode === 'borne',
       cta: mode === 'borne' ? 'Ajouter à ma liste' : 'Réserver', reservation: C.reservation || {}, confidentialite: C.confidentialite || '',
-      inactivite: ((C.borne || {}).inactivite_s || 90) * 1000, parapharmacie: para,
-      // Vente en ligne de médicaments sans ordonnance : seulement si le site de l'officine est autorisé par l'ARS.
-      medEnLigne: !para && !!C.vente_medicaments_en_ligne, suggestions: C.suggestions || [], couleur: C.couleur || '',
+      inactivite: ((C.borne || {}).inactivite_s || 90) * 1000, suggestions: C.suggestions || [], couleur: C.couleur || '',
       accueil: C.accueil || ('Bonjour, je suis la pharmacienne virtuelle de la ' + (C.nom || 'pharmacie') + '. Dites-moi ce qui vous amène : depuis quand, où, ce qui vous gêne.'),
       rayons: Object.keys(groupes).map(function (k) { return groupes[k]; }) };
     return charge('pro.js').then(function () { return charge('officine.js'); });

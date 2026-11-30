@@ -267,9 +267,3 @@ body{font:400 17px/1.65 Inter,system-ui,sans-serif;color:#22332c;background:#efe
 .mode-site .officine:has(.rayon.ouvert) .bulle{max-height:max(96px,calc(100% - 420px))}
 .mode-site .officine:has(.rayon.ouvert) .lea-wrap{opacity:.35}
 @media (max-height:560px){.mode-site .puces{display:none}.mode-site .rayon{bottom:96px}.mode-site .officine:has(.rayon.ouvert) .bulle{max-height:max(80px,calc(100% - 380px))}}
-
-/* médicaments sans ordonnance */
-.prod__med{display:inline-block;align-self:center;margin:2px 0;padding:1px 8px;border-radius:999px;background:#e8eefb;color:#2b4a8a;font:600 10.5px Inter,sans-serif;letter-spacing:.02em}
-.prod--comptoir{cursor:default}.prod--comptoir .prod__cta{background:#eef2ef;color:#4d5d55}
-.tiroir .comptoir{flex:none;color:#4d5d55;font-size:12px}
-.med-note{background:#eef3fb;border-radius:10px;padding:8px 12px;color:#2b4a8a}
