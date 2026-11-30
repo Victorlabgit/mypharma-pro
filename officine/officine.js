@@ -264,7 +264,7 @@
     montrer('<span class="points"><span></span><span></span><span></span></span> <span style="font-size:14px;color:#6d7a72">Je réfléchis…</span>');
     track('lea-question');
     try {
-      const d = CFG.demo ? await CFG.demo(x) : await (async () => {
+      const d = CFG.demo ? await CFG.demo(x, HIST) : await (async () => {
         const res = await fetch(CFG.api, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: HIST.slice(-14), pharmacie: CFG.id || '' }) });
         if (!res.ok) throw new Error(res.status); return res.json(); })(); let r;
       try { r = lire(d.text); } catch (_) { r = { niveau: 'question', message: String(d.text || '').slice(0, 600) }; }

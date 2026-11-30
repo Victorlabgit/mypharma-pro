@@ -20,7 +20,9 @@
 
   // ---------- démo hors ligne (api=demo)
   if (C.api === 'demo') {
-    C.demo = function (q) {
+    // La démo tente d'abord la vraie IA ; si elle est injoignable (réseau, origine non autorisée), réponses de secours.
+    var IA = 'https://mypharma.victor-andre-wagner.workers.dev', iaKO = false;
+    var secours = function (q) {
       var t = norm(q), a = function (l) { return l.some(function (m) { return t.indexOf(m) >= 0; }); }, r;
       if (a(['poitrine', 'respire mal', 'etouffe', 'inconscient', 'malaise', 'paralys'])) r = { niveau: 'urgence', message: "Ce que vous décrivez peut être grave. N'attendez pas : appelez le 15 (ou le 112) maintenant." };
       else if (a(['peau', 'tiraille', 'mains seches', 'gerc', 'crevasse'])) r = { niveau: 'vert', message: "La peau sèche est très fréquente en hiver. Douche courte et tiède, produit lavant doux, puis une crème émolliente chaque jour sur peau encore légèrement humide.", conseil: "Si la peau devient rouge, suintante ou démange beaucoup, montrez-la à l'équipe de la pharmacie ou au médecin.", parapharmacie: ['crème émolliente', 'huile lavante surgras', 'crème mains'] };
@@ -30,6 +32,13 @@
       else if (a(['gorge', 'toux', 'tousse', 'voix'])) r = { niveau: 'vert', message: "Buvez souvent, plutôt chaud, reposez votre voix et humidifiez l'air de la chambre. Évitez la fumée.", conseil: "Consultez si vous avez du mal à avaler, une fièvre élevée, ou si cela dure plus d'une semaine.", parapharmacie: ['miel de thym', 'tisane thym-citron'] };
       else r = { niveau: 'question', message: "Pouvez-vous m'en dire un peu plus : depuis quand, où exactement, et qu'est-ce qui vous gêne le plus ?" };
       return new Promise(function (ok) { setTimeout(function () { ok({ text: JSON.stringify(r) }); }, 900); });
+    };
+    C.demo = function (q, hist) {
+      if (iaKO || !hist || !hist.length) return secours(q);
+      return fetch(IA, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: hist.slice(-14) }) })
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+        .then(function (d) { if (!d || typeof d.text !== 'string') throw new Error('vide'); return d; })
+        .catch(function () { iaKO = true; return secours(q); });
     };
   }
 
