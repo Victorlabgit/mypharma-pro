@@ -96,9 +96,11 @@
       var R = C.reservation || {};
       if (C.api !== 'demo' && R.webhook) {
         fetch(R.webhook, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corps) }).then(function (r) { fini(r.ok); }).catch(function () { fini(false); });
+      } else if (C.api === 'demo') {
+        fini(true); // démonstration : rien n'est envoyé
       } else {
-        if (C.api !== 'demo' && R.email) location.href = 'mailto:' + R.email + '?subject=' + encodeURIComponent('Réservation ' + corps.prenom) + '&body=' + encodeURIComponent(corps.prenom + ' : ' + corps.telephone + '\n\n' + corps.produits.map(function (p) { return '- ' + p.nom; }).join('\n'));
-        fini(true);
+        // Pas de serveur de réservation configuré : on ne prétend jamais avoir envoyé quoi que ce soit.
+        fini(false);
       }
     }
 
