@@ -295,6 +295,7 @@ h2{max-width:20ch}
 .reg{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;font-size:15px}
 .reg label{font-weight:500;display:block}
 .reg output{font:700 16px var(--texte);color:var(--officine);min-width:5ch;text-align:right}
+.reg select{grid-column:1/-1;width:100%;padding:10px 12px;border:1px solid var(--trait);border-radius:10px;font:500 15px var(--texte);background:#fff;color:var(--encre)}
 .reg input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--officine);padding:0;border:0}
 .reg small{grid-column:1/-1;color:var(--gris);font-size:12.5px}
 .resultats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -537,7 +538,7 @@ h2{max-width:20ch}
     <div class="grille">
       <form class="reglages" id="sim" onsubmit="return false">
         <fieldset><legend>Votre officine</legend>
-          <div class="reg"><label for="s-caoff">Chiffre d’affaires annuel de l’officine</label><output for="s-caoff"></output><input type="range" id="s-caoff" min="500000" max="8000000" step="100000" value="2500000"><small>Repère : 2,5 M€ en moyenne en 2025 (GERS Data).</small></div>
+          <div class="reg"><label for="s-formule">Votre formule</label><select id="s-formule"><option value="site">Site seul, 69 € par mois</option><option value="borne">Borne seule, 99 € par mois</option><option value="pack" selected>Site et borne, 149 € par mois</option></select><small>La borne s’achète en plus (3 000 € HT, installée), ou vous utilisez votre propre écran tactile.</small></div>
           <div class="reg"><label for="s-pass">Personnes accueillies par jour</label><output for="s-pass"></output><input type="range" id="s-pass" min="50" max="600" step="10" value="180"><small>Repère : 150 à 200 par jour en moyenne (Le Quotidien du pharmacien).</small></div>
           <div class="reg"><label for="s-jours">Jours d’ouverture par mois</label><output for="s-jours"></output><input type="range" id="s-jours" min="20" max="31" step="1" value="25"></div>
           <div class="reg"><label for="s-visites">Visites de votre site par mois</label><output for="s-visites"></output><input type="range" id="s-visites" min="0" max="5000" step="50" value="400"><small>Votre chiffre réel figure dans les statistiques de votre site.</small></div>
@@ -555,17 +556,18 @@ h2{max-width:20ch}
       </form>
       <div class="gain" aria-live="polite">
         <p class="gain-titre">Gain estimé par an pour votre officine</p>
-        <div class="gain-ligne"><span class="gain-v" id="r-gain">0 €</span><span class="gain-pct" id="r-pct">+0 %</span></div>
-        <p class="gain-pct-l">du chiffre d’affaires de l’officine</p>
+        <div class="gain-ligne"><span class="gain-v" id="r-gain">0 €</span><span class="gain-pct" id="r-pct">×0</span></div>
+        <p class="gain-pct-l" id="r-pct-l">l’abonnement, sur un an</p>
         <dl class="gain-det">
           <div><dt>Marge sur les ventes en plus</dt><dd id="r-marge">0 €</dd></div>
           <div><dt>Temps d’équipe rendu (<span id="r-h">0 h</span>)</dt><dd id="r-temps">0 €</dd></div>
+          <div><dt>Abonnement sur un an</dt><dd id="r-abo">0 €</dd></div>
         </dl>
         <p class="gain-note">Gain = marge sur les ventes en plus + temps rendu à l’équipe, à son coût horaire. Estimation fondée sur les réglages saisis, à confirmer chez vous pendant un essai.</p>
       </div>
     </div>
     <details class="hyp"><summary>Voir le calcul</summary>
-      <p style="margin-top:12px">Échanges = personnes par jour × jours × part borne + visites du site × part site. Achats = échanges × taux d’achat. Chiffre d’affaires additionnel = achats × montant × (1 − substitution). Marge = chiffre d’affaires additionnel × taux de marge. Temps libéré = échanges en borne × minutes ÷ 60. Gain estimé = marge + temps libéré × coût horaire. Pourcentage = gain ÷ chiffre d’affaires annuel de l’officine.</p>
+      <p style="margin-top:12px">Échanges = personnes par jour × jours × part borne + visites du site × part site. Achats = échanges × taux d’achat. Chiffre d’affaires additionnel = achats × montant × (1 − substitution). Marge = chiffre d’affaires additionnel × taux de marge. Temps libéré = échanges en borne × minutes ÷ 60. Gain estimé = marge + temps libéré × coût horaire. Retour = gain ÷ prix de l’abonnement sur un an (hors achat de la borne). Avec la formule site seul, la borne n’est pas comptée ; avec la borne seule, le site n’est pas compté.</p>
     </details>
   </div>
 </section>
@@ -734,23 +736,28 @@ h2{max-width:20ch}
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var nb = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
-  var u = { caoff: '', pass: '', jours: ' j', visites: '', marge: ' %', cout: ' €/h', borne: ' %', site: ' %', conv: ' %', panier: ' €', subst: ' %', min: ' min' };
+  var u = { pass: '', jours: ' j', visites: '', marge: ' %', cout: ' €/h', borne: ' %', site: ' %', conv: ' %', panier: ' €', subst: ' %', min: ' min' };
   function v(k) { return parseFloat($('s-' + k).value); }
   function calc() {
-    Object.keys(u).forEach(function (k) { var x = v(k); $('s-' + k).previousElementSibling.value = k === 'caoff' ? new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(x / 1e6) + ' M€' : (k === 'borne' || k === 'site' || k === 'min' ? String(x).replace('.', ',') : nb.format(x)) + u[k]; });
-    var eb = v('pass') * v('jours') * v('borne') / 100, es = v('visites') * v('site') / 100;
+    Object.keys(u).forEach(function (k) { var x = v(k); $('s-' + k).previousElementSibling.value = (k === 'borne' || k === 'site' || k === 'min' ? String(x).replace('.', ',') : nb.format(x)) + u[k]; });
+    var f = $('s-formule').value, prix = { site: 69, borne: 99, pack: 149 }[f] * 12;
+    var eb = f === 'site' ? 0 : v('pass') * v('jours') * v('borne') / 100, es = f === 'borne' ? 0 : v('visites') * v('site') / 100;
     var ach = (eb + es) * v('conv') / 100;
     var ca = ach * v('panier') * (1 - v('subst') / 100);
     var mg = ca * v('marge') / 100;
     var h = eb * v('min') / 60;
     var gain = mg * 12 + h * 12 * v('cout');
     $('r-gain').textContent = nb.format(gain) + ' €';
-    $('r-pct').textContent = '+' + new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(gain / v('caoff') * 100) + ' %';
+    var r = gain / prix, f1 = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 });
+    $('r-pct').textContent = r >= 1 ? 'Rentabilisé ' + f1.format(r) + ' fois' : nb.format(r * 100) + ' %';
+    $('r-pct-l').textContent = r >= 1 ? 'l’abonnement, sur un an' : 'de l’abonnement couvert, sur un an';
+    $('r-abo').textContent = nb.format(prix) + ' €';
     $('r-marge').textContent = nb.format(mg * 12) + ' €';
     $('r-h').textContent = nb.format(h * 12) + ' h';
     $('r-temps').textContent = nb.format(h * 12 * v('cout')) + ' €';
   }
   $('sim').addEventListener('input', calc);
+  $('s-formule').addEventListener('change', calc);
   calc();
 })();
 /* Formulaire : profil prérempli depuis les CTA, nombre d'officines seulement pour un réseau. */
