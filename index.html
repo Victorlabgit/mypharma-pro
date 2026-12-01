@@ -542,7 +542,7 @@ h2{max-width:20ch}
           <div class="reg"><label for="s-cout">Coût horaire chargé d’un membre de l’équipe</label><output for="s-cout"></output><input type="range" id="s-cout" min="15" max="45" step="1" value="19"><small>Repère : préparateur au minimum conventionnel 2026 (2 001 € brut) avec charges estimées.</small></div>
         </fieldset>
         <fieldset><legend>Hypothèses, à ajuster</legend>
-          <div class="reg"><label for="s-borne">Part des patients qui utilisent la borne</label><output for="s-borne"></output><input type="range" id="s-borne" min="0" max="40" step="1" value="10"><small>Hypothèse : aucune donnée publique sur les bornes de conseil en officine. À ajuster selon l’emplacement de la borne.</small></div>
+          <div class="reg"><label for="s-borne">Part des patients qui utilisent la borne</label><output for="s-borne"></output><input type="range" id="s-borne" min="0" max="40" step="1" value="10"></div>
           <div class="reg"><label for="s-site">Part des visiteurs du site qui l’interrogent</label><output for="s-site"></output><input type="range" id="s-site" min="0" max="40" step="1" value="10"><small>Hypothèse : dépend de la visibilité de la pharmacienne virtuelle sur votre site.</small></div>
           <div class="reg"><label for="s-conv">Échanges suivis d’un achat conseillé</label><output for="s-conv"></output><input type="range" id="s-conv" min="0" max="60" step="1" value="25"></div>
           <div class="reg"><label for="s-panier">Montant moyen de cet achat</label><output for="s-panier"></output><input type="range" id="s-panier" min="5" max="60" step="1" value="20"></div>
@@ -553,9 +553,8 @@ h2{max-width:20ch}
       <div class="resultats" aria-live="polite">
         <div class="res"><div class="v" id="r-ech">0</div><div class="l2">échanges par mois (borne et site)</div></div>
         <div class="res"><div class="v" id="r-ventes">0</div><div class="l2">achats conseillés par mois</div></div>
-        <div class="res fort"><div class="v" id="r-ca">0 €</div><div class="l2">chiffre d’affaires généré par mois par les achats conseillés</div></div>
-        <div class="res fort"><div class="v" id="r-marge">0 €</div><div class="l2">de bénéfice par mois sur ces ventes</div></div>
-        <div class="res"><div class="v" id="r-h">0 h</div><div class="l2">de temps d’équipe libéré par mois</div></div>
+        <div class="res fort large"><div class="v" id="r-ca">0 €</div><div class="l2">chiffre d’affaires généré par mois par les achats conseillés</div></div>
+                <div class="res"><div class="v" id="r-h">0 h</div><div class="l2">de temps d’équipe libéré par mois</div></div>
         <div class="res"><div class="v" id="r-temps">0 €</div><div class="l2">valeur de ce temps, au coût horaire indiqué</div></div>
         <div class="res large"><div class="v" id="r-an">0 €</div><div class="l2">de bénéfice sur un an sur ces ventes, avant abonnement. Le temps libéré n’y est pas ajouté.</div></div>
         <p class="avert">Bénéfice = chiffre d’affaires des ventes × taux de marge. Les repères affichés viennent de sources publiques ; les taux d’usage et de conversion sont des hypothèses, à confirmer chez vous pendant un essai.</p>
@@ -743,7 +742,6 @@ h2{max-width:20ch}
     $('r-ech').textContent = nb.format(eb + es);
     $('r-ventes').textContent = nb.format(ach);
     $('r-ca').textContent = nb.format(ca) + ' €';
-    $('r-marge').textContent = nb.format(mg) + ' €';
     $('r-h').textContent = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(h) + ' h';
     $('r-temps').textContent = nb.format(h * v('cout')) + ' €';
     $('r-an').textContent = nb.format(mg * 12) + ' €';
