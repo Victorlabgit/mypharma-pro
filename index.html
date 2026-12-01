@@ -726,8 +726,14 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       tabs.forEach(function (u) { var on = u === t; u.setAttribute('aria-selected', on); document.getElementById(u.getAttribute('aria-controls')).hidden = !on; });
-      var f = document.querySelector('#' + t.getAttribute('aria-controls') + ' iframe[data-src]');
-      if (f && !f.src) f.src = f.dataset.src;
+      // La démo masquée est arrêtée (voix, micro) ; celle qu'on affiche repart de zéro.
+      tabs.forEach(function (u) {
+        var fr = document.querySelector('#' + u.getAttribute('aria-controls') + ' iframe');
+        if (!fr) return;
+        if (!fr.dataset.src) fr.dataset.src = fr.getAttribute('src');
+        if (u === t) { if (!fr.src || fr.src === 'about:blank' || fr.getAttribute('src') === 'about:blank') fr.src = fr.dataset.src; }
+        else if (fr.getAttribute('src') && fr.getAttribute('src') !== 'about:blank') fr.src = 'about:blank';
+      });
       essai.textContent = textes[t.id];
     });
   });
