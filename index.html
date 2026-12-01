@@ -275,6 +275,18 @@ h2{max-width:20ch}
 .scen button{border:0;background:none;padding:10px 20px;border-radius:999px;font:600 15px var(--texte);color:var(--encre);cursor:pointer}
 .scen button[aria-pressed=true]{background:var(--encre);color:#fff}
 .simu .grille{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:stretch}
+.reglages fieldset.off{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:16px}
+.reglages fieldset.off legend{grid-column:1/-1}
+.scen-cartes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
+.scen-c{text-align:left;border:1.5px solid var(--trait);background:#fff;border-radius:16px;padding:14px 14px 13px;cursor:pointer;font:inherit;color:var(--encre);transition:border-color .2s,background .2s}
+.scen-c b{display:block;font:700 17px var(--display);margin-bottom:4px}
+.scen-c span{display:block;font-size:13px;color:var(--gris);line-height:1.4}
+.scen-c:hover{border-color:var(--officine)}
+.scen-c[aria-pressed=true]{background:var(--encre);border-color:var(--encre);color:#fff}
+.scen-c[aria-pressed=true] b{color:var(--led)}
+.scen-c[aria-pressed=true] span{color:#b7c8bf}
+.scen-c:focus-visible{outline:3px solid var(--led);outline-offset:2px}
+@media (max-width:560px){.reglages fieldset.off{grid-template-columns:1fr}.scen-cartes{grid-template-columns:1fr}}
 .simu .resultats{grid-auto-rows:1fr}
 .simu .res{display:flex;flex-direction:column;justify-content:center}
 .gain{background:var(--encre);color:#fff;padding:34px 32px;display:flex;flex-direction:column}
@@ -534,25 +546,23 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
 <section class="simu" id="simulateur" aria-labelledby="h-simu">
   <div class="l">
     <h2 id="h-simu">Mesurez le potentiel de My Pharma IA pour votre officine.</h2>
-    <p class="lead">Un ordre de grandeur, pas une promesse. Ajustez les réglages à votre officine : les résultats se mettent à jour aussitôt. Aucun résultat mesuré chez un client n’est encore publié.</p>
+    <p class="lead">Renseignez votre officine, choisissez un scénario : les résultats s’affichent aussitôt. Un ordre de grandeur, pas une promesse.</p>
     
     <div class="grille" style="margin-top:36px">
       <form class="reglages" id="sim" onsubmit="return false">
-        <fieldset><legend>Votre officine</legend>
+        <fieldset class="off"><legend>Votre officine</legend>
           <div class="reg"><label for="s-pass">Personnes accueillies par jour</label><output for="s-pass"></output><input type="range" id="s-pass" min="50" max="600" step="10" value="180"><small>Repère : 150 à 200 par jour en moyenne (Le Quotidien du pharmacien).</small></div>
           <div class="reg"><label for="s-jours">Jours d’ouverture par mois</label><output for="s-jours"></output><input type="range" id="s-jours" min="20" max="31" step="1" value="25"></div>
           <div class="reg"><label for="s-visites">Visites de votre site par mois</label><output for="s-visites"></output><input type="range" id="s-visites" min="0" max="5000" step="50" value="400"><small>Votre chiffre réel figure dans les statistiques de votre site.</small></div>
+          <div class="reg"><label for="s-panier">Panier moyen d’un achat conseillé</label><output for="s-panier"></output><input type="range" id="s-panier" min="5" max="60" step="1" value="20"><small>Repère : 17 € de panier moyen hors ordonnance en officine (IQVIA, 2026).</small></div>
           <div class="reg"><label for="s-marge">Taux de marge sur ces produits</label><output for="s-marge"></output><input type="range" id="s-marge" min="15" max="45" step="1" value="30"><small>Repère : 25 à 35 % en parapharmacie (Le Quotidien du pharmacien).</small></div>
           <div class="reg"><label for="s-cout">Coût horaire chargé d’un membre de l’équipe</label><output for="s-cout"></output><input type="range" id="s-cout" min="15" max="45" step="1" value="19"><small>Repère : préparateur au minimum conventionnel 2026 (2 001 € brut) avec charges estimées.</small></div>
         </fieldset>
-        <fieldset><legend>Hypothèses, à ajuster</legend>
-          <div class="reg"><label for="s-borne">Part des patients qui utilisent la borne</label><output for="s-borne"></output><input type="range" id="s-borne" min="10" max="90" step="1" value="15"></div>
-          <div class="reg"><label for="s-site">Part des visiteurs du site qui l’interrogent</label><output for="s-site"></output><input type="range" id="s-site" min="0" max="40" step="1" value="10"><small>Hypothèse : dépend de la visibilité de la pharmacienne virtuelle sur votre site.</small></div>
-          <div class="reg"><label for="s-conv">Échanges suivis d’un achat conseillé</label><output for="s-conv"></output><input type="range" id="s-conv" min="0" max="90" step="1" value="50"></div>
-          <div class="reg"><label for="s-panier">Montant moyen de cet achat</label><output for="s-panier"></output><input type="range" id="s-panier" min="5" max="60" step="1" value="20"><small>Repère : 17 € de panier moyen hors ordonnance en officine (IQVIA, 2026).</small></div>
-          
-          <div class="reg"><label for="s-min">Minutes d’équipe économisées par échange en borne</label><output for="s-min"></output><input type="range" id="s-min" min="0" max="5" step="0.5" value="2"></div>
-        </fieldset>
+        <div class="scen-cartes" role="group" aria-label="Scénario">
+          <button type="button" class="scen-c" data-s="prudent" aria-pressed="true"><b>Prudent</b><span>Une utilisation modérée de la borne et du site</span></button>
+          <button type="button" class="scen-c" data-s="central" aria-pressed="false"><b>Central</b><span>Une borne bien placée, un site qui la met en avant</span></button>
+          <button type="button" class="scen-c" data-s="ambitieux" aria-pressed="false"><b>Ambitieux</b><span>La pharmacienne virtuelle au cœur du parcours</span></button>
+        </div>
       </form>
       <div class="resultats" aria-live="polite">
         <div class="res"><div class="v" id="r-ech">0</div><div class="l2">échanges par mois (borne et site)</div></div>
@@ -565,7 +575,16 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
       </div>
     </div>
     <details class="hyp"><summary>Voir le calcul</summary>
-      <p style="margin-top:12px">Échanges = personnes par jour × jours × part borne + visites du site × part site. Achats = échanges × taux d’achat. Chiffre d’affaires = achats × montant. Bénéfice = chiffre d’affaires × taux de marge. Temps libéré = échanges en borne × minutes ÷ 60.</p>
+      <table>
+        <thead><tr><th>Hypothèse</th><th>Prudent</th><th>Central</th><th>Ambitieux</th></tr></thead>
+        <tbody>
+          <tr><td>Patients qui utilisent la borne</td><td>15 %</td><td>25 %</td><td>40 %</td></tr>
+          <tr><td>Visiteurs du site qui l’interrogent</td><td>10 %</td><td>15 %</td><td>25 %</td></tr>
+          <tr><td>Échanges suivis d’un achat conseillé</td><td>50 %</td><td>60 %</td><td>70 %</td></tr>
+          <tr><td>Minutes d’équipe économisées par échange en borne</td><td>2</td><td>3</td><td>4</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">Échanges = personnes par jour × jours × part borne + visites du site × part site. Achats = échanges × taux d’achat. Chiffre d’affaires = achats × panier moyen. Bénéfice = chiffre d’affaires × taux de marge. Temps libéré = échanges en borne × minutes ÷ 60.</p>
     </details>
   </div>
 </section>
@@ -730,14 +749,16 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     });
   });
 })();
-/* Simulateur : hypothèses séparées des repères, trois grandeurs jamais additionnées. */
+/* Simulateur : l'officine saisit ses chiffres, les hypothèses viennent du scénario choisi. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var nb = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
-  var u = { pass: '', jours: ' j', visites: '', marge: ' %', cout: ' €/h', borne: ' %', site: ' %', conv: ' %', panier: ' €', min: ' min' };
-  function v(k) { return parseFloat($('s-' + k).value); }
+  var S = { prudent: { borne: 15, site: 10, conv: 50, min: 2 }, central: { borne: 25, site: 15, conv: 60, min: 3 }, ambitieux: { borne: 40, site: 25, conv: 70, min: 4 } };
+  var sc = S.prudent;
+  var u = { pass: '', jours: ' j', visites: '', panier: ' €', marge: ' %', cout: ' €/h' };
+  function v(k) { return k in sc ? sc[k] : parseFloat($('s-' + k).value); }
   function calc() {
-    Object.keys(u).forEach(function (k) { var x = v(k); $('s-' + k).previousElementSibling.value = (k === 'borne' || k === 'site' || k === 'min' ? String(x).replace('.', ',') : nb.format(x)) + u[k]; });
+    Object.keys(u).forEach(function (k) { $('s-' + k).previousElementSibling.value = nb.format(v(k)) + u[k]; });
     var eb = v('pass') * v('jours') * v('borne') / 100, es = v('visites') * v('site') / 100;
     var ach = (eb + es) * v('conv') / 100;
     var ca = ach * v('panier');
@@ -750,6 +771,14 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     $('r-temps').textContent = nb.format(h * v('cout')) + ' €';
     $('r-an').textContent = nb.format(mg * 12) + ' €';
   }
+  var bs = document.querySelectorAll('.scen-c');
+  bs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      sc = S[b.dataset.s];
+      bs.forEach(function (c) { c.setAttribute('aria-pressed', c === b); });
+      calc();
+    });
+  });
   $('sim').addEventListener('input', calc);
   calc();
 })();
