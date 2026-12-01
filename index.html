@@ -263,7 +263,7 @@ h2{max-width:20ch}
 .ca h2{color:#fff;max-width:22ch}
 .ca .signature{margin-top:18px;font:700 22px var(--display);color:var(--led);letter-spacing:-.01em}
 .ca .lead{color:#b7c8bf}
-.flux{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:f}
+.flux{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:f}
 .flux li{counter-increment:f;padding:24px 22px 0 0;border-top:2px solid #2f4a3e;position:relative}
 .flux li::before{content:counter(f);display:block;font:700 40px/1 var(--display);color:var(--led);margin-bottom:14px}
 .flux li::after{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led)}
@@ -381,7 +381,7 @@ h2{max-width:20ch}
   .res.large{grid-column:auto}
 }
 div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
-@media (min-width:961px){.leviers div b,.benef li b{line-height:1.3;min-height:2.6em}}
+@media (min-width:961px){.leviers div b,.benef li b,.flux h4{line-height:1.3;min-height:2.6em}}
 </style>
 <script defer src="/consent-ga.js" data-ga="G-MGR4RYZDSX" data-lang="fr" data-bg="#ffffff" data-fg="#13241d" data-border="#dfe6e2" data-shadow="0 10px 30px rgba(19,36,29,.14)" data-radius="16px" data-font="'Public Sans',system-ui,sans-serif" data-btn-radius="999px" data-yes-bg="#0e6b4f" data-yes-fg="#ffffff" data-no-fg="#0e6b4f" data-no-border="#0e6b4f" data-link="#0e6b4f" data-privacy="https://mypharmaia.com/confidentialite.html"></script>
 </head>
@@ -529,9 +529,10 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     </div>
     <p class="h-sous">Comment ça fonctionne</p>
     <ol class="flux">
-      <li><h4>Le patient exprime son besoin</h4><p>Sur votre site internet ou sur la borne tactile, il pose ses questions à la pharmacienne virtuelle.</p></li>
-      <li><h4>La pharmacienne virtuelle l’accompagne</h4><p>Elle lui apporte une première orientation et identifie les produits pertinents de votre catalogue, lorsque c’est adapté à sa situation.</p></li>
-      <li><h4>Votre offre est valorisée</h4><p>Le patient découvre les produits adaptés à ses besoins et peut poursuivre son parcours auprès de votre équipe.</p></li>
+      <li><h4>Le patient exprime son besoin</h4><p>Sur votre site internet ou sur la borne tactile, il pose ses questions à My Pharma IA.</p></li>
+      <li><h4>L’IA personnalise ses recommandations</h4><p>Elle identifie les produits adaptés aux besoins du patient parmi les références de votre catalogue.</p></li>
+      <li><h4>Des paniers complémentaires proposés</h4><p>Lorsque c’est pertinent, elle propose une routine complète ou une sélection de produits complémentaires, uniquement issus de votre catalogue.</p></li>
+      <li><h4>Votre potentiel de vente augmente</h4><p>Vous valorisez davantage de références, favorisez les ventes complémentaires et développez votre panier moyen.</p></li>
     </ol>
   </div>
 </section>
@@ -760,7 +761,7 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
   var S = { prudent: { borne: 15, site: 10, conv: 50, min: 2 }, central: { borne: 40, site: 15, conv: 60, min: 3 }, ambitieux: { borne: 60, site: 25, conv: 70, min: 4 } };
   var sc = S.prudent;
   var u = { pass: '', jours: ' j', visites: '', panier: ' €', marge: ' %', cout: ' €/h', abo: ' €' };
-  var ABO = [{ p: 69, n: 'Site seul' }, { p: 99, n: 'Borne seule' }, { p: 149, n: 'Site et borne' }];
+  var ABO = [{ p: 99, n: 'Site seul' }, { p: 179, n: 'Borne seule' }, { p: 249, n: 'Site et borne' }];
   function v(k) { if (k === 'abo') return ABO[+$('s-abo').value].p; return k in sc ? sc[k] : parseFloat($('s-' + k).value); }
   function calc() {
     Object.keys(u).forEach(function (k) { $('s-' + k).previousElementSibling.value = nb.format(v(k)) + u[k]; });
