@@ -291,6 +291,8 @@ h2{max-width:20ch}
 .res.fort .v{color:var(--led)}
 .res.fort .l2{color:#b7c8bf}
 .res.large{grid-column:1/-1}
+.fin-detail summary{cursor:pointer;font:700 17px var(--display);color:var(--encre)}
+.fin-detail .resultats .res{background:var(--blouse)}
 .avert{grid-column:1/-1;font-size:13.5px;color:#3b4c44;background:rgba(255,255,255,.6);border-radius:14px;padding:14px 16px}
 .hyp{margin-top:28px;font-size:13.5px;color:#3b4c44}
 .hyp summary{cursor:pointer;font-weight:600;color:var(--encre)}
@@ -540,14 +542,19 @@ h2{max-width:20ch}
         </fieldset>
       </form>
       <div class="resultats" aria-live="polite">
-        <div class="res"><div class="v" id="r-ech">0</div><div class="l2">échanges par mois (borne et site)</div></div>
-        <div class="res"><div class="v" id="r-ventes">0</div><div class="l2">achats conseillés par mois</div></div>
-        <div class="res fort"><div class="v" id="r-ca">0 €</div><div class="l2">chiffre d’affaires additionnel estimé sur un an, après substitution</div></div>
-        <div class="res fort"><div class="v" id="r-marge">0 €</div><div class="l2">marge brute additionnelle estimée sur un an</div></div>
-        <div class="res"><div class="v" id="r-h">0 h</div><div class="l2">de temps d’équipe libéré sur un an</div></div>
-        <div class="res"><div class="v" id="r-temps">0 €</div><div class="l2">valeur de ce temps sur un an, au coût horaire indiqué</div></div>
-        <div class="res large"><div class="v" id="r-an">0 €</div><div class="l2">de chiffre d’affaires additionnel par mois en moyenne. Le temps libéré n’est jamais ajouté à l’argent : c’est du temps rendu à l’équipe, pas de l’argent encaissé.</div></div>
-        <p class="avert">Chiffre d’affaires, marge et temps valorisé sont trois grandeurs différentes et ne s’additionnent pas. Les repères affichés viennent de sources publiques ; les taux d’usage, de conversion et de substitution sont des hypothèses, à confirmer chez vous pendant un essai.</p>
+        <div class="res fort large"><div class="v" id="r-pat">0</div><div class="l2">patients accompagnés par an par votre pharmacienne virtuelle, sur votre site et en borne</div></div>
+        <div class="res"><div class="v" id="r-site">0</div><div class="l2">conversations par an sur votre site, y compris quand l’officine est fermée</div></div>
+        <div class="res"><div class="v" id="r-borne">0</div><div class="l2">patients aidés en borne par an, avant même d’arriver au comptoir</div></div>
+        <div class="res"><div class="v" id="r-ventes">0</div><div class="l2">achats conseillés par an, avec vos produits et vos marques</div></div>
+        <div class="res fort"><div class="v" id="r-h">0 h</div><div class="l2" id="r-j">de temps rendu à l’équipe par an</div></div>
+        <details class="res large fin-detail"><summary>Impact financier estimé</summary>
+          <div class="resultats" style="margin-top:14px">
+            <div class="res"><div class="v" id="r-ca">0 €</div><div class="l2">chiffre d’affaires additionnel par an, après substitution</div></div>
+            <div class="res"><div class="v" id="r-marge">0 €</div><div class="l2">marge brute additionnelle par an</div></div>
+            <div class="res large"><div class="v" id="r-temps">0 €</div><div class="l2">valeur du temps rendu à l’équipe, au coût horaire indiqué. Ce n’est pas de l’argent encaissé : ces trois montants ne s’additionnent pas.</div></div>
+          </div>
+        </details>
+        <p class="avert">Les repères affichés viennent de sources publiques ; les taux d’usage, de conversion et de substitution sont des hypothèses, à confirmer chez vous pendant un essai.</p>
       </div>
     </div>
     <details class="hyp"><summary>Voir les hypothèses de chaque scénario et le calcul</summary>
@@ -743,13 +750,16 @@ h2{max-width:20ch}
     var ca = ach * v('panier') * (1 - v('subst') / 100);
     var mg = ca * v('marge') / 100;
     var h = eb * v('min') / 60;
-    $('r-ech').textContent = nb.format(eb + es);
-    $('r-ventes').textContent = nb.format(ach);
+    $('r-pat').textContent = nb.format((eb + es) * 12);
+    $('r-site').textContent = nb.format(es * 12);
+    $('r-borne').textContent = nb.format(eb * 12);
+    $('r-ventes').textContent = nb.format(ach * 12);
+    $('r-h').textContent = nb.format(h * 12) + ' h';
+    var j = Math.round(h * 12 / 7);
+    $('r-j').textContent = 'de temps rendu à l’équipe par an' + (j >= 1 ? ', soit environ ' + j + (j > 1 ? ' journées' : ' journée') + ' de 7 h' : '');
     $('r-ca').textContent = nb.format(ca * 12) + ' €';
     $('r-marge').textContent = nb.format(mg * 12) + ' €';
-    $('r-h').textContent = nb.format(h * 12) + ' h';
     $('r-temps').textContent = nb.format(h * 12 * v('cout')) + ' €';
-    $('r-an').textContent = nb.format(ca) + ' €';
   }
   var bs = document.querySelectorAll('.scen button');
   bs.forEach(function (b) {
