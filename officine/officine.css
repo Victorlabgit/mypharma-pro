@@ -304,3 +304,14 @@ body{font:400 17px/1.65 Inter,system-ui,sans-serif;color:#22332c;background:#efe
 .mode-site .officine:has(.rayon.ouvert) .bulle{max-height:max(96px,calc(100% - 420px))}
 .mode-site .officine:has(.rayon.ouvert) .lea-wrap{opacity:.35}
 @media (max-height:560px){.mode-site .puces{display:none}.mode-site .rayon{bottom:96px}.mode-site .officine:has(.rayon.ouvert) .bulle{max-height:max(80px,calc(100% - 380px))}}
+
+/* Micro et bouton Voix (nouvelle version) dans le widget et la borne */
+.micro .micro__txt{max-width:none!important;overflow:visible!important}
+.saisie input{min-width:0}
+.mode-site .son{left:auto;right:10px;bottom:182px;padding:6px 11px 6px 9px;font-size:12px}
+.mode-site .son svg{width:16px;height:16px}
+.mode-site .micro{padding:0 12px 0 10px;font-size:13px}
+.mode-site .micro[data-etat="ecoute"] .micro__ondes,.mode-site .micro[data-etat="entend"] .micro__ondes{display:none}
+@media (max-height:560px){.mode-site .puces{display:flex}.mode-site .lea-wrap{bottom:150px}}
+.mode-borne .ctrl{bottom:calc(env(safe-area-inset-bottom) + 50px)}
+.mode-borne .son{left:auto;right:12px}
