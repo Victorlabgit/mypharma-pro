@@ -277,6 +277,12 @@ h2{max-width:20ch}
 .simu .grille{display:grid;grid-template-columns:1fr 1.15fr;gap:28px;align-items:stretch}
 .reglages fieldset.off{grid-column:1/-1;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:16px}
 .reglages fieldset.off legend{grid-column:1/-1}
+.reglages fieldset.off{gap:10px}
+.tuile{background:var(--mineral);border-radius:14px;padding:12px 14px 10px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px}
+.tuile label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;font-weight:500;color:#3b4c44}
+.tuile output{font:800 22px/1 var(--display);color:var(--encre);letter-spacing:-.01em}
+.tuile input[type=range]{grid-column:1/-1;width:100%;margin:8px 0 2px;accent-color:var(--officine)}
+.tuile small{grid-column:1/-1;font-size:11.5px;color:var(--gris)}
 .scen-cartes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
 .scen-c{text-align:left;border:1.5px solid var(--trait);background:#fff;border-radius:16px;padding:14px 14px 13px;cursor:pointer;font:inherit;color:var(--encre);transition:border-color .2s,background .2s}
 .scen-c b{display:block;font:700 17px var(--display);margin-bottom:4px}
@@ -551,12 +557,12 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     <div class="grille" style="margin-top:36px">
       <form class="reglages" id="sim" onsubmit="return false">
         <fieldset class="off"><legend>Votre officine</legend>
-          <div class="reg"><label for="s-pass">Personnes accueillies par jour</label><output for="s-pass"></output><input type="range" id="s-pass" min="50" max="600" step="10" value="180"><small>Repère : 150 à 200 par jour en moyenne (Le Quotidien du pharmacien).</small></div>
-          <div class="reg"><label for="s-jours">Jours d’ouverture par mois</label><output for="s-jours"></output><input type="range" id="s-jours" min="20" max="31" step="1" value="25"></div>
-          <div class="reg"><label for="s-visites">Visites de votre site par mois</label><output for="s-visites"></output><input type="range" id="s-visites" min="0" max="5000" step="50" value="400"><small>Votre chiffre réel figure dans les statistiques de votre site.</small></div>
-          <div class="reg"><label for="s-panier">Panier moyen d’un achat conseillé</label><output for="s-panier"></output><input type="range" id="s-panier" min="5" max="60" step="1" value="20"><small>Repère : 17 € de panier moyen hors ordonnance en officine (IQVIA, 2026).</small></div>
-          <div class="reg"><label for="s-marge">Taux de marge sur ces produits</label><output for="s-marge"></output><input type="range" id="s-marge" min="15" max="45" step="1" value="30"><small>Repère : 25 à 35 % en parapharmacie (Le Quotidien du pharmacien).</small></div>
-          <div class="reg"><label for="s-cout">Coût horaire chargé d’un membre de l’équipe</label><output for="s-cout"></output><input type="range" id="s-cout" min="15" max="45" step="1" value="19"><small>Repère : préparateur au minimum conventionnel 2026 (2 001 € brut) avec charges estimées.</small></div>
+          <div class="tuile"><label for="s-pass">Patients par jour</label><output for="s-pass"></output><input type="range" id="s-pass" min="50" max="600" step="10" value="180"><small>Moyenne : 150 à 200</small></div>
+          <div class="tuile"><label for="s-jours">Jours ouverts par mois</label><output for="s-jours"></output><input type="range" id="s-jours" min="20" max="31" step="1" value="25"><small>Du lundi au samedi : environ 25</small></div>
+          <div class="tuile"><label for="s-visites">Visites du site par mois</label><output for="s-visites"></output><input type="range" id="s-visites" min="0" max="5000" step="50" value="400"><small>Voir les statistiques de votre site</small></div>
+          <div class="tuile"><label for="s-panier">Panier moyen</label><output for="s-panier"></output><input type="range" id="s-panier" min="5" max="60" step="1" value="20"><small>Hors ordonnance : 17 € en moyenne</small></div>
+          <div class="tuile"><label for="s-marge">Taux de marge</label><output for="s-marge"></output><input type="range" id="s-marge" min="15" max="45" step="1" value="30"><small>Parapharmacie : 25 à 35 %</small></div>
+          <div class="tuile"><label for="s-cout">Coût horaire équipe</label><output for="s-cout"></output><input type="range" id="s-cout" min="15" max="45" step="1" value="19"><small>Préparateur, charges comprises</small></div>
         </fieldset>
         <div class="scen-cartes" role="group" aria-label="Scénario">
           <button type="button" class="scen-c" data-s="prudent" aria-pressed="true"><b>Prudent</b><span>Une utilisation modérée de la borne et du site</span></button>
@@ -578,7 +584,7 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
       <table>
         <thead><tr><th>Hypothèse</th><th>Prudent</th><th>Central</th><th>Ambitieux</th></tr></thead>
         <tbody>
-          <tr><td>Patients qui utilisent la borne</td><td>15 %</td><td>25 %</td><td>40 %</td></tr>
+          <tr><td>Patients qui utilisent la borne</td><td>15 %</td><td>40 %</td><td>60 %</td></tr>
           <tr><td>Visiteurs du site qui l’interrogent</td><td>10 %</td><td>15 %</td><td>25 %</td></tr>
           <tr><td>Échanges suivis d’un achat conseillé</td><td>50 %</td><td>60 %</td><td>70 %</td></tr>
           <tr><td>Minutes d’équipe économisées par échange en borne</td><td>2</td><td>3</td><td>4</td></tr>
@@ -753,7 +759,7 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var nb = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
-  var S = { prudent: { borne: 15, site: 10, conv: 50, min: 2 }, central: { borne: 25, site: 15, conv: 60, min: 3 }, ambitieux: { borne: 40, site: 25, conv: 70, min: 4 } };
+  var S = { prudent: { borne: 15, site: 10, conv: 50, min: 2 }, central: { borne: 40, site: 15, conv: 60, min: 3 }, ambitieux: { borne: 60, site: 25, conv: 70, min: 4 } };
   var sc = S.prudent;
   var u = { pass: '', jours: ' j', visites: '', panier: ' €', marge: ' %', cout: ' €/h' };
   function v(k) { return k in sc ? sc[k] : parseFloat($('s-' + k).value); }
