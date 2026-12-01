@@ -7,22 +7,23 @@
 <meta name="description" content="Une pharmacienne virtuelle (IA) à vos couleurs, sur votre site 24h/24 et en borne dans l’officine : un renfort pour votre équipe et de nouvelles ventes, avec vos produits et vos marques.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M21 3h18v18h18v18H39v18H21V39H3V21h18z' fill='%2319c26b'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --encre:#13241d; --officine:#0e6b4f; --led:#19c26b; --mineral:#eef2ef; --blouse:#dde8f0; --blanc:#fff; --gris:#5b6b63; --trait:#cfd9d3;
-  --display:"Bricolage Grotesque",system-ui,sans-serif; --texte:"Public Sans",system-ui,sans-serif;
+  --display:"Manrope",system-ui,sans-serif; --texte:"Manrope",system-ui,sans-serif;
   --l:min(1180px,calc(100vw - 48px));
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 section[id]{scroll-margin-top:72px}
-body{margin:0;background:var(--mineral);color:var(--encre);font:17px/1.6 var(--texte);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--mineral);color:var(--encre);font:400 17px/1.65 var(--texte);-webkit-font-smoothing:antialiased}
 a{color:var(--officine)}
 :focus-visible{outline:3px solid var(--led);outline-offset:3px;border-radius:4px}
 .l{width:var(--l);margin:0 auto}
-h1,h2,h3{font-family:var(--display);font-weight:800;letter-spacing:-.02em;line-height:1.02;margin:0}
-h2{font-size:clamp(34px,4.4vw,56px);max-width:16ch}
+h1,h2,h3{font-family:var(--display);font-weight:700;letter-spacing:-.015em;line-height:1.18;margin:0}
+h3{font-weight:650;letter-spacing:-.005em}
+h2{font-size:clamp(28px,3vw,40px);max-width:26ch}
 p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font:600 16px var(--texte);text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
 .btn--plein{background:var(--officine);color:#fff}.btn--plein:hover{background:#0b5a42}
@@ -35,6 +36,9 @@ p{margin:0}
 .tete .l{display:flex;align-items:center;justify-content:space-between;height:72px}
 .marque{white-space:nowrap;display:flex;align-items:center;gap:10px;font:700 19px var(--display);color:var(--encre);text-decoration:none;letter-spacing:-.01em}
 .marque svg{width:22px;height:22px;color:var(--led)}
+.menu-btn{display:none;align-items:center;gap:8px;border:0;background:var(--encre);color:#fff;border-radius:999px;padding:10px 16px;font:600 14px var(--texte);cursor:pointer}
+.menu-btn svg{width:18px;height:18px}
+.tete .l{position:relative}
 .marque span{font-weight:500;color:var(--gris)}
 .tete nav{display:flex;align-items:center;gap:28px}
 .tete nav a:not(.btn){color:var(--encre);text-decoration:none;font-size:15px}
@@ -42,14 +46,14 @@ p{margin:0}
 .tete .btn{padding:11px 20px;font-size:15px}
 
 /* hero */
-.hero{padding:72px 0 40px}
+.hero{padding:56px 0 40px}
 .hero .l{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(44px,6.6vw,92px)}
-.hero p.chapo{font-size:21px;line-height:1.5;max-width:34em;margin:28px 0 36px;color:#2c3d35}
+.hero h1{font-size:clamp(34px,4vw,52px);line-height:1.12;max-width:19ch}
+.hero p.chapo{font-size:19px;line-height:1.6;max-width:34em;margin:28px 0 36px;color:#2c3d35}
 .hero .actions{display:flex;gap:14px;flex-wrap:wrap}
 
 /* croix LED */
-.croix{justify-self:center;width:min(380px,80vw);aspect-ratio:1;display:grid;grid-template-columns:repeat(15,1fr);gap:5px;padding:26px;background:var(--encre);border-radius:28px;box-shadow:0 30px 60px -30px rgba(19,36,29,.55)}
+.croix{justify-self:center;width:min(340px,80vw);aspect-ratio:1;display:grid;grid-template-columns:repeat(15,1fr);gap:5px;padding:26px;background:var(--encre);border-radius:28px;box-shadow:0 30px 60px -30px rgba(19,36,29,.55)}
 .croix i{border-radius:50%;background:#1d342a;aspect-ratio:1}
 .croix i.on{background:var(--led);box-shadow:0 0 10px 1px rgba(25,194,107,.7);animation:allume .5s both;animation-delay:calc(var(--d) * 18ms)}
 @keyframes allume{from{background:#1d342a;box-shadow:none}60%{background:#8ff0bc}to{}}
@@ -62,7 +66,7 @@ p{margin:0}
   box-shadow:inset 0 0 0 1.5px var(--trait);transition:background .2s,box-shadow .2s,transform .2s}
 .onglets button:hover{box-shadow:inset 0 0 0 2px var(--officine)}
 .onglets svg{width:44px;height:44px;flex:none;color:var(--officine)}
-.onglets b{display:block;font:800 24px/1.1 var(--display);letter-spacing:-.01em}
+.onglets b{display:block;font:700 24px/1.1 var(--display);letter-spacing:-.01em}
 .onglets small{display:block;margin-top:4px;font-size:15px;color:var(--gris)}
 .onglets button[aria-selected=true]{background:var(--encre);color:#fff;box-shadow:0 18px 40px -22px rgba(19,36,29,.7)}
 .onglets button[aria-selected=true] svg{color:var(--led);filter:drop-shadow(0 0 6px rgba(25,194,107,.6))}
@@ -127,7 +131,7 @@ p{margin:0}
 .parcours h2{margin-bottom:56px}
 .etapes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;counter-reset:e}
 .etapes li{counter-increment:e;padding:0 28px 0 0;border-top:2px solid var(--encre);padding-top:22px}
-.etapes li::before{content:counter(e);display:block;font:800 44px/1 var(--display);color:var(--officine);margin-bottom:18px}
+.etapes li::before{content:counter(e);display:block;font:700 44px/1 var(--display);color:var(--officine);margin-bottom:18px}
 .etapes h3{font-size:22px;letter-spacing:-.01em;margin-bottom:10px}
 .etapes p{color:var(--gris);font-size:16px}
 
@@ -194,12 +198,16 @@ footer a{color:#cfe0d6}
 
 @media (max-width:960px){
   .hero .l,.officine .l,.reseau .l,.installer .l,.contact .l{grid-template-columns:1fr;gap:44px}
-  .croix{width:min(280px,70vw);order:-1;justify-self:start}
+  .croix{display:none}
   .etapes{grid-template-columns:1fr 1fr;gap:40px 0}
   .scene{padding:16px;min-height:0}
   .borne-vue{grid-template-columns:1fr;gap:36px;justify-items:center}
-  .tete nav a:not(.btn){display:none}
-  .tete .btn{padding:10px 16px;font-size:14px}
+  .menu-btn{display:inline-flex}
+  .tete nav{position:absolute;top:64px;right:16px;left:16px;flex-direction:column;align-items:stretch;gap:0;background:#fff;border-radius:16px;padding:8px;box-shadow:0 20px 40px -20px rgba(19,36,29,.35);display:none}
+  .tete.ouvert nav{display:flex}
+  .tete nav a:not(.btn){padding:12px 14px;border-radius:10px;font-size:16px}
+  .tete nav a:not(.btn):hover{background:var(--mineral)}
+  .tete nav .btn{margin-top:6px;justify-content:center}
 }
 @media (max-width:560px){
   body{font-size:16px}
@@ -228,11 +236,13 @@ h2{max-width:20ch}
 .metier{padding:96px 0;background:#fff}
 .enjeux{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:48px}
 .enjeu{background:var(--mineral);border-radius:20px;padding:28px 26px 24px;display:flex;flex-direction:column}
-.enjeu .chiffre{font:800 40px/1 var(--display);letter-spacing:-.02em;color:var(--officine)}
+.enjeu .chiffre{font:700 40px/1 var(--display);letter-spacing:-.01em;color:var(--officine)}
 .enjeu .chiffre small{display:block;font:500 14px/1.4 var(--texte);color:var(--gris);letter-spacing:0;margin-top:8px}
 .enjeu h3{font-size:21px;letter-spacing:-.01em;margin:22px 0 8px}
 .enjeu p{color:#3b4c44;font-size:15.5px}
 .enjeu .src{margin-top:auto;padding-top:16px}
+.metier .sources{margin-top:22px;font-size:11.5px;line-height:1.55;color:#6b7a73;max-width:none}
+.metier .sources a{color:#6b7a73;text-decoration-color:#b8c4be}
 
 /* usages : bénéfices au-dessus de la démo */
 .benef{display:grid;grid-template-columns:.9fr 1.1fr;gap:40px;align-items:start;margin:6px 0 26px}
@@ -253,9 +263,9 @@ h2{max-width:20ch}
 .ca h2{color:#fff;max-width:22ch}
 .ca .signature{margin-top:18px;font:700 22px var(--display);color:var(--led);letter-spacing:-.01em}
 .ca .lead{color:#b7c8bf}
-.flux{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr) 1.1fr;gap:0;counter-reset:f}
+.flux{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:f}
 .flux li{counter-increment:f;padding:24px 22px 0 0;border-top:2px solid #2f4a3e;position:relative}
-.flux li::before{content:counter(f);display:block;font:800 40px/1 var(--display);color:var(--led);margin-bottom:14px}
+.flux li::before{content:counter(f);display:block;font:700 40px/1 var(--display);color:var(--led);margin-bottom:14px}
 .flux li::after{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--led);box-shadow:0 0 10px var(--led)}
 .flux h4{font:700 19px/1.25 var(--display);color:#fff;margin:0 0 8px}
 .flux p{color:#b7c8bf;font-size:15px}
@@ -264,10 +274,10 @@ h2{max-width:20ch}
 .flux li.fin::after{display:none}
 .flux li.fin h4{font-size:22px}
 .flux li.fin p{color:#dff3e8}
-.leviers{margin-top:64px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px}
+.leviers{margin-top:48px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px 32px}
 .leviers div b{display:block;font:700 18px var(--display);color:#fff;margin-bottom:6px}
 .leviers div span{color:#b7c8bf;font-size:15px}
-.ca .h-sous{font:800 clamp(24px,2.4vw,30px)/1.1 var(--display);color:#fff;margin-top:72px;letter-spacing:-.01em}
+.ca .h-sous{font:600 20px/1.3 var(--display);color:#fff;margin-top:64px;letter-spacing:-.01em}
 
 /* simulateur */
 .simu{padding:110px 0;background:var(--blouse)}
@@ -280,7 +290,7 @@ h2{max-width:20ch}
 .reglages fieldset.off{gap:10px}
 .tuile{background:var(--mineral);border-radius:14px;padding:12px 14px 10px;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 10px}
 .tuile label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13.5px;font-weight:500;color:#3b4c44}
-.tuile output{font:800 22px/1 var(--display);color:var(--encre);letter-spacing:-.01em}
+.tuile output{font:700 22px/1 var(--display);color:var(--encre);letter-spacing:-.01em}
 .tuile input[type=range]{grid-column:1/-1;width:100%;margin:8px 0 2px;accent-color:var(--officine)}
 .tuile small{grid-column:1/-1;font-size:11.5px;color:var(--gris)}
 .scen-cartes{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:4px}
@@ -298,7 +308,7 @@ h2{max-width:20ch}
 .gain{background:var(--encre);color:#fff;padding:34px 32px;display:flex;flex-direction:column}
 .gain-titre{font:700 18px var(--display);margin:0;color:#fff}
 .gain-ligne{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin-top:22px}
-.gain-v{font:800 clamp(40px,4.4vw,60px)/1 var(--display);letter-spacing:-.02em;color:var(--led)}
+.gain-v{font:700 clamp(40px,4.4vw,60px)/1 var(--display);letter-spacing:-.01em;color:var(--led)}
 .gain-pct{font:700 20px var(--display);background:rgba(25,194,107,.16);color:var(--led);border-radius:999px;padding:6px 14px}
 .gain-pct-l{margin:8px 0 0;color:#b7c8bf;font-size:14px;text-align:right}
 .gain-det{margin:28px 0 0;padding:0;border-top:1px solid #2f4a3e}
@@ -317,7 +327,7 @@ h2{max-width:20ch}
 .reg small{grid-column:1/-1;color:var(--gris);font-size:12.5px}
 .resultats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .res{background:#fff;border-radius:18px;padding:22px 22px 20px}
-.res .v{font:800 clamp(30px,3.4vw,44px)/1 var(--display);letter-spacing:-.02em;color:var(--encre)}
+.res .v{font:700 clamp(30px,3.4vw,44px)/1 var(--display);letter-spacing:-.01em;color:var(--encre)}
 .res .l2{margin-top:8px;font-size:14.5px;color:var(--gris)}
 .res.fort{background:var(--encre);color:#fff}
 .res.fort .v{color:var(--led)}
@@ -377,8 +387,9 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
 <header class="tete" id="haut">
   <div class="l">
     <a class="marque" href="#haut"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 3h18v18h18v18H39v18H21V39H3V21h18z" fill="currentColor"/></svg>My Pharma IA <span>Pro</span></a>
-    <nav aria-label="Navigation">
-      <a href="#demo">La solution</a><a href="#ca">Chiffre d’affaires</a><a href="#simulateur">Simulateur</a><a href="#reseau">Groupements</a><a href="#faq">Questions</a>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+    <nav aria-label="Navigation" id="menu">
+      <a href="#demo">La solution</a><a href="#ca">Chiffre d’affaires</a><a href="#simulateur">Simulateur</a><a href="#reseau">Groupements</a><a href="#faq">FAQ</a>
       <a class="btn btn--plein" href="#contact">Réserver une démonstration</a>
     </nav>
   </div>
@@ -390,9 +401,9 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
   <div class="l">
     <div>
       <h1>Développez votre officine sans charge de travail supplémentaire.</h1>
-      <p class="chapo">Une pharmacienne virtuelle, une intelligence artificielle à vos couleurs, accompagne vos patients sur votre site et dans votre officine. Elle renforce votre équipe sur les questions du quotidien et oriente vers les produits de votre rayon.</p>
+      <p class="chapo">My Pharma IA est une pharmacienne virtuelle qui conseille vos patients et les oriente vers les produits de votre officine. Disponible sur votre site internet et sur une borne tactile en pharmacie, elle renforce votre équipe et vous aide à développer vos ventes.</p>
       <ul class="atouts">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>24h/24, 7j/7 sur votre site</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Disponible 24h/24, 7j/7 sur votre site</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 010 7M18 15c2 .6 3.2 2.2 3.5 5"/></svg>Un renfort pour votre équipe</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg>De nouvelles opportunités de vente</li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>Vous gardez la maîtrise du conseil</li>
@@ -407,33 +418,30 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
 <section class="metier" id="metier" aria-labelledby="h-metier">
   <div class="l">
     <h2 id="h-metier">Évoluez avec votre métier.</h2>
-    <p class="lead">Moins de bras au comptoir, plus de missions, des patients qui cherchent d’abord en ligne : l’officine change vite. My Pharma IA vous aide à suivre sans alourdir la journée de l’équipe.</p>
+    <p class="lead">Recrutement difficile, nouvelles missions, patients qui s’informent en ligne : l’officine évolue. My Pharma IA vous aide à suivre ces changements sans alourdir le travail de votre équipe.</p>
     <div class="enjeux">
       <article class="enjeu">
-        <p class="chiffre">15 000<small>postes non pourvus en officine selon la FSPF</small></p>
+        <p class="chiffre">15 000<small>postes non pourvus en officine</small></p>
         <h3>Des équipes à renforcer</h3>
-        <p>Adjoints et préparateurs manquent. Chaque question simple traitée ailleurs libère du temps au comptoir.</p>
-        <p class="src">Source : enquête FSPF 2022 auprès des titulaires, citée par <a href="https://www.lequotidiendupharmacien.fr/exercice-pro/penurie-de-personnel-lofficine-le-casse-tete" target="_blank" rel="noopener">Le Quotidien du pharmacien</a>.</p>
+        <p>Les difficultés de recrutement compliquent l’organisation quotidienne des officines. Un renfort digital permet de prendre en charge une partie des sollicitations et de soulager les équipes.</p>
       </article>
       <article class="enjeu">
         <p class="chiffre">8 millions<small>de vaccinations antigrippales en officine en 2025-2026</small></p>
         <h3>Des missions qui se multiplient</h3>
-        <p>Vaccination, dépistages, entretiens : le temps pharmaceutique se déplace vers des actes à plus forte valeur.</p>
-        <p class="src">Source : <a href="https://www.iqvia.com/locations/france/blogs/2026/04/la-pharmacie-dofficine-au-coeur-de-la-strategie-vaccinale-francaise" target="_blank" rel="noopener">IQVIA avec le CNGPO</a>, avril 2026.</p>
+        <p>Vaccination, dépistages, entretiens pharmaceutiques : vos nouvelles missions nécessitent davantage de temps et de disponibilité auprès de vos patients.</p>
       </article>
       <article class="enjeu">
-        <p class="chiffre">1 sur 2<small>Français a cherché de l’information santé en ligne dans l’année</small></p>
-        <h3>Des habitudes patients qui évoluent</h3>
-        <p>Le premier conseil se cherche souvent sur un écran, le soir ou le week-end, loin de votre comptoir.</p>
-        <p class="src">Source : ARCEP, baromètre du numérique 2018, via <a href="https://fr.statista.com/statistiques/553270/recherche-sante-sur-internet-france" target="_blank" rel="noopener">Statista</a>. Donnée ancienne, à actualiser.</p>
+        <p class="chiffre">82 %<small>des Français recherchent des informations sur internet</small></p>
+        <h3>Des habitudes de recherche qui évoluent</h3>
+        <p>Vos patients recherchent de plus en plus de conseils et de produits en ligne. Restez leur interlocuteur de proximité, même en dehors de vos horaires d’ouverture.</p>
       </article>
       <article class="enjeu">
         <p class="chiffre">18<small>officines fermées chaque mois en 2025</small></p>
         <h3>Une activité à développer</h3>
-        <p>Le réseau se resserre. Le conseil hors ordonnance est l’un des leviers que l’officine maîtrise directement.</p>
-        <p class="src">Source : GERS Data, cité par <a href="https://www.lequotidiendupharmacien.fr/exercice-pro/cette-annee-18-officines-ferment-chaque-mois" target="_blank" rel="noopener">Le Quotidien du pharmacien</a>, novembre 2025.</p>
+        <p>Dans un environnement concurrentiel, développer les ventes de parapharmacie, valoriser ses gammes et fidéliser ses patients sont des leviers de croissance pour l’officine.</p>
       </article>
     </div>
+    <p class="sources">Sources : enquête FSPF 2022 citée par <a href="https://www.lequotidiendupharmacien.fr/exercice-pro/penurie-de-personnel-lofficine-le-casse-tete" target="_blank" rel="noopener">Le Quotidien du pharmacien</a> ; <a href="https://www.iqvia.com/locations/france/blogs/2026/04/la-pharmacie-dofficine-au-coeur-de-la-strategie-vaccinale-francaise" target="_blank" rel="noopener">IQVIA et CNGPO</a>, avril 2026 ; Baromètre du numérique 2025 (Arcep, Crédoc) cité par <a href="https://www.santepubliquefrance.fr/sites/default/files/cadic_files/documents/spf00006808.pdf" target="_blank" rel="noopener">Santé publique France</a> ; GERS Data cité par <a href="https://www.lequotidiendupharmacien.fr/exercice-pro/cette-annee-18-officines-ferment-chaque-mois" target="_blank" rel="noopener">Le Quotidien du pharmacien</a>, novembre 2025.</p>
   </div>
 </section>
 
@@ -451,22 +459,21 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     </div>
 
     <div class="benef" id="b-site">
-      <div class="intro"><h3>Votre officine ne ferme plus vraiment ses portes.</h3><p>Le soir, le dimanche, entre deux rendez-vous : vos patients trouvent une première réponse sur votre site, et la suite se passe chez vous.</p></div>
+      <div class="intro"><h3>Votre officine ne ferme plus ses portes.</h3><p>Accompagnez vos patients 24h/24, 7j/7, valorisez votre catalogue et créez de nouvelles opportunités de vente, même en dehors de vos horaires d’ouverture.</p></div>
       <ul>
-        <li><b>Un premier conseil à toute heure</b><span>Bons réflexes, signes d’alerte, et quand consulter.</span></li>
-        <li><b>Vos produits, pas ceux d’un concurrent</b><span>Elle propose uniquement les références que vous avez choisies.</span></li>
-        <li><b>Un patient qui revient chez vous</b><span>Réservation des produits avec rappel par votre équipe.</span></li>
-        <li><b>Un site qui sert enfin au conseil</b><span>Une ligne à ajouter, aucune refonte à prévoir.</span></li>
+        <li><b>Une disponibilité 24h/24, 7j/7</b><span>Vos patients obtiennent une première réponse à leurs questions, même lorsque votre officine est fermée.</span></li>
+        <li><b>Vos produits, pas ceux d’un concurrent</b><span>La pharmacienne virtuelle recommande les références pertinentes parmi celles que vous avez sélectionnées.</span></li>
+        <li><b>De nouvelles opportunités de vente</b><span>Orientez les recherches et les demandes de vos patients vers les produits de votre officine.</span></li>
+        <li><b>Une relation patient renforcée</b><span>Restez l’interlocuteur privilégié de vos patients lorsqu’ils recherchent des conseils ou des produits en ligne.</span></li>
       </ul>
     </div>
     <div class="benef" id="b-borne" hidden>
-      <div class="intro"><h3>Un renfort pour votre équipe, sans les contraintes du recrutement.</h3><p>Pendant l’attente ou aux heures de pointe, la borne prend en charge les questions simples et prépare le passage au comptoir.</p></div>
+      <div class="intro"><h3>Un renfort pour votre équipe, sans les contraintes du recrutement.</h3><p>Grâce à une borne tactile accessible dans votre espace de vente, votre pharmacienne virtuelle accompagne vos patients, valorise vos produits et libère du temps pour vos équipes.</p></div>
       <ul>
-        <li><b>Moins de questions répétitives</b><span>Les demandes du quotidien sont dégrossies avant le comptoir.</span></li>
-        <li><b>Une file d’attente utile</b><span>Le patient avance dans son besoin au lieu d’attendre.</span></li>
-        <li><b>Le bon rayon, tout de suite</b><span>Elle indique l’emplacement de chaque produit.</span></li>
-        <li><b>Un passage au comptoir plus court</b><span>Un code récapitule la liste à donner à l’équipe.</span></li>
-        <li><b>Disponible dès l’ouverture</b><span>Ni planning, ni absence, ni formation à refaire.</span></li>
+        <li><b>Un renfort pour votre équipe</b><span>Prenez en charge une partie des demandes courantes de vos patients, même lorsque vos collaborateurs sont déjà occupés.</span></li>
+        <li><b>Des opportunités de vente supplémentaires</b><span>Accompagnez les patients dans leurs recherches et valorisez les produits adaptés à leurs besoins.</span></li>
+        <li><b>Une meilleure expérience en officine</b><span>Permettez à vos patients d’obtenir une première orientation et de découvrir vos gammes en autonomie.</span></li>
+        <li><b>Plus de temps pour vos nouvelles missions</b><span>Permettez à vos équipes de se consacrer davantage à la vaccination, aux dépistages, aux entretiens pharmaceutiques et au conseil au comptoir.</span></li>
       </ul>
     </div>
 
@@ -492,67 +499,46 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
           <div class="totem__ombre" aria-hidden="true"></div>
         </figure>
         <div class="borne-txt">
-          <h3>Une borne totem dans l’officine</h3>
-          <p>La même pharmacienne virtuelle qu’en ligne, avec la voix, sur un écran tactile vertical à l’image de votre officine ou de votre groupement.</p>
+          <h3>Une borne tactile dans l’officine</h3>
+          <p>La même pharmacienne virtuelle qu’en ligne, avec la voix, sur un écran tactile vertical aux couleurs de votre officine ou de votre groupement.</p>
           <ul>
-            <li>L’emplacement de chaque produit en rayon</li>
-            <li>Un code à donner au comptoir, puis tout s’efface</li>
+            <li>Vos produits et vos gammes mis en avant</li>
+            <li>La session s’efface après chaque patient</li>
           </ul>
         </div>
       </div>
     </div>
-    <p class="essai" id="essai">Cliquez sur le visage de la pharmacienne virtuelle en bas à droite du site, puis sur une suggestion. Pharmacie fictive, réponses générées par l’IA de démonstration.</p>
-    <details class="fiche"><summary>Caractéristiques techniques</summary>
-      <ul>
-        <li>Site : un script à ajouter, compatible avec tout site web ; s’affiche en bas de toutes les pages.</li>
-        <li>Borne : totem tactile vertical 22 pouces sur pied, façade personnalisable, ou votre propre écran tactile en mode kiosque.</li>
-        <li>Saisie écrite ou à la voix ; effacement automatique de la borne après chaque patient.</li>
-      </ul>
-    </details>
+    <p class="essai" id="essai">Cliquez sur le visage de la pharmacienne virtuelle en bas à droite du site, puis sur une suggestion. Pharmacie fictive, réponses générées par une intelligence artificielle.</p>
+
   </div>
 </section>
 
-<!-- 4. Parcours -->
-<section class="parcours" aria-labelledby="h-parcours">
-  <div class="l">
-    <h2 id="h-parcours">Du besoin de votre patient à votre comptoir.</h2>
-    <ol class="etapes">
-      <li><h3>Le patient décrit</h3><p>À l’écrit ou à la voix, sur le site à 23 h ou sur la borne en attendant son tour.</p></li>
-      <li><h3>La pharmacienne virtuelle oriente</h3><p>Bons réflexes, signes qui doivent alerter, et un niveau clair : situation courante, conseil au comptoir, médecin ou 15.</p></li>
-      <li><h3>Votre rayon répond</h3><p>Elle propose les produits que vous avez choisis, avec leur emplacement en officine.</p></li>
-      <li><h3>Il vient chez vous</h3><p>Réservation avec rappel de l’équipe depuis le site, ou code à donner au comptoir depuis la borne.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- 5. Chiffre d'affaires -->
+<!-- 4. Chiffre d'affaires -->
 <section class="ca" id="ca" aria-labelledby="h-ca">
   <div class="l">
-    <h2 id="h-ca">Transformez les besoins de vos patients en opportunités pour votre officine.</h2>
+    <h2 id="h-ca">Boostez votre chiffre d’affaires.</h2>
     <p class="signature">Vos produits. Vos marques. Votre chiffre d’affaires.</p>
-    <p class="lead">Chaque question de santé du quotidien est un besoin. Aujourd’hui, une partie de ces besoins se règle sur un site marchand ou reste sans réponse. La pharmacienne virtuelle les ramène vers votre rayon.</p>
-    <ol class="flux">
-      <li><h4>Un besoin exprimé</h4><p>Nez bouché, peau sèche, coup de soleil : le patient pose sa question.</p></li>
-      <li><h4>Un conseil encadré</h4><p>Elle rassure, oriente, et renvoie vers un professionnel quand il le faut.</p></li>
-      <li><h4>Votre sélection</h4><p>Elle propose les produits que vous avez retenus, sans médicament.</p></li>
-      <li><h4>Un passage en officine</h4><p>Réservation depuis le site, ou code comptoir depuis la borne.</p></li>
-      <li class="fin"><h4>Une vente chez vous</h4><p>Le conseil de votre équipe conclut, avec vos marques et vos marges.</p></li>
-    </ol>
-    <p class="h-sous">Les leviers que vous pilotez</p>
+    <p class="lead">My Pharma IA vous aide à développer vos ventes en valorisant votre catalogue, en facilitant la découverte de vos gammes et en accompagnant vos patients dans leurs choix. Sur votre site comme en officine, créez de nouvelles opportunités de vente grâce à des recommandations adaptées à leurs besoins.</p>
     <div class="leviers">
-      <div><b>Votre catalogue</b><span>Vous choisissez les références, leur ordre et l’affichage des prix.</span></div>
-      <div><b>Vos marques partenaires</b><span>Mettez en avant les gammes négociées avec vos laboratoires.</span></div>
-      <div><b>Vos emplacements</b><span>Chaque produit est relié à son rayon en officine.</span></div>
-      <div><b>Votre équipe au comptoir</b><span>La décision finale et la vente restent humaines.</span></div>
+      <div><b>Développez vos ventes de parapharmacie</b><span>Accompagnez vos patients dans leurs choix et facilitez l’achat de produits adaptés à leurs besoins.</span></div>
+      <div><b>Valorisez votre catalogue</b><span>Donnez davantage de visibilité aux produits, aux gammes et aux marques que vous avez sélectionnés.</span></div>
+      <div><b>Générez des ventes complémentaires pertinentes</b><span>Identifiez les besoins complémentaires des patients et proposez les produits adaptés lorsque cela est justifié.</span></div>
+      <div><b>Fidélisez vos patients</b><span>Prolongez la relation avec votre officine en proposant une expérience personnalisée, en ligne comme en pharmacie.</span></div>
     </div>
+    <p class="h-sous">Comment ça fonctionne</p>
+    <ol class="flux">
+      <li><h4>Le patient exprime son besoin</h4><p>Sur votre site internet ou sur la borne tactile, il pose ses questions à la pharmacienne virtuelle.</p></li>
+      <li><h4>La pharmacienne virtuelle l’accompagne</h4><p>Elle lui apporte une première orientation et identifie les produits pertinents de votre catalogue, lorsque c’est adapté à sa situation.</p></li>
+      <li><h4>Votre offre est valorisée</h4><p>Le patient découvre les produits adaptés à ses besoins et peut poursuivre son parcours auprès de votre équipe.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- 6. Simulateur -->
+<!-- 5. Simulateur -->
 <section class="simu" id="simulateur" aria-labelledby="h-simu">
   <div class="l">
     <h2 id="h-simu">Mesurez le potentiel de My Pharma IA pour votre officine.</h2>
-    <p class="lead">Renseignez votre officine, choisissez un scénario : les résultats s’affichent aussitôt. Un ordre de grandeur, pas une promesse.</p>
+    <p class="lead">Renseignez les chiffres de votre officine et choisissez un scénario : les projections s’affichent aussitôt. Ce sont des ordres de grandeur, pas des résultats garantis.</p>
     
     <div class="grille" style="margin-top:36px">
       <form class="reglages" id="sim" onsubmit="return false">
@@ -563,6 +549,7 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
           <div class="tuile"><label for="s-panier">Panier moyen</label><output for="s-panier"></output><input type="range" id="s-panier" min="5" max="60" step="1" value="20"><small>Hors ordonnance : 17 € en moyenne</small></div>
           <div class="tuile"><label for="s-marge">Taux de marge</label><output for="s-marge"></output><input type="range" id="s-marge" min="15" max="45" step="1" value="30"><small>Parapharmacie : 25 à 35 %</small></div>
           <div class="tuile"><label for="s-cout">Coût horaire équipe</label><output for="s-cout"></output><input type="range" id="s-cout" min="15" max="45" step="1" value="19"><small>Préparateur, charges comprises</small></div>
+          <div class="tuile"><label for="s-abo">Abonnement mensuel</label><output for="s-abo"></output><input type="range" id="s-abo" min="49" max="199" step="10" value="149"><small>Site et borne : 149 € par mois</small></div>
         </fieldset>
         <div class="scen-cartes" role="group" aria-label="Scénario">
           <button type="button" class="scen-c" data-s="prudent" aria-pressed="true"><b>Prudent</b><span>Une utilisation modérée de la borne et du site</span></button>
@@ -571,13 +558,11 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
         </div>
       </form>
       <div class="resultats" aria-live="polite">
-        <div class="res"><div class="v" id="r-ech">0</div><div class="l2">échanges par mois (borne et site)</div></div>
+        <div class="res fort large"><div class="v" id="r-ca">0 €</div><div class="l2">de chiffre d’affaires additionnel potentiel par mois</div></div>
+        <div class="res fort"><div class="v" id="r-an">0 €</div><div class="l2">de marge additionnelle potentielle sur un an</div></div>
+        <div class="res fort"><div class="v" id="r-seuil">0</div><div class="l2">ventes par mois suffisent à couvrir l’abonnement</div></div>
         <div class="res"><div class="v" id="r-ventes">0</div><div class="l2">achats conseillés par mois</div></div>
-        <div class="res fort large"><div class="v" id="r-ca">0 €</div><div class="l2">chiffre d’affaires généré par mois par les achats conseillés</div></div>
-                <div class="res"><div class="v" id="r-h">0 h</div><div class="l2">de temps d’équipe libéré par mois</div></div>
-        <div class="res"><div class="v" id="r-temps">0 €</div><div class="l2">valeur de ce temps, au coût horaire indiqué</div></div>
-        <div class="res large"><div class="v" id="r-an">0 €</div><div class="l2">de bénéfice sur un an sur ces ventes</div></div>
-        
+        <div class="res"><div class="v" id="r-h">0 h</div><div class="l2" id="r-hl">libérées par mois pour l’équipe</div></div>
       </div>
     </div>
     <details class="hyp"><summary>Voir le calcul</summary>
@@ -590,36 +575,30 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
           <tr><td>Minutes d’équipe économisées par échange en borne</td><td>2</td><td>3</td><td>4</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:12px">Échanges = personnes par jour × jours × part borne + visites du site × part site. Achats = échanges × taux d’achat. Chiffre d’affaires = achats × panier moyen. Bénéfice = chiffre d’affaires × taux de marge. Temps libéré = échanges en borne × minutes ÷ 60.</p>
+      <p style="margin-top:12px">Échanges = personnes par jour × jours × part borne + visites du site × part site. Achats = échanges × taux d’achat. Chiffre d’affaires = achats × panier moyen. Marge = chiffre d’affaires × taux de marge. Ventes pour couvrir l’abonnement = abonnement ÷ (panier moyen × taux de marge). Temps libéré = échanges en borne × minutes ÷ 60. Ces projections reposent sur des hypothèses : ce ne sont pas des résultats mesurés chez des officines clientes.</p>
     </details>
   </div>
 </section>
 
-<!-- 7. Maîtrise du conseil -->
+<!-- 6. Maîtrise du conseil -->
 <section class="officine" id="officine" aria-labelledby="h-officine">
   <div class="l">
     <div class="intro">
       <h2 id="h-officine">Vous gardez la main sur le conseil.</h2>
-      <p>La pharmacienne virtuelle prolonge votre comptoir. Elle ne remplace ni l’équipe, ni l’acte pharmaceutique.</p>
+      <p>Vous décidez de ce que la pharmacienne virtuelle propose et de la façon dont elle se présente. Elle prolonge votre conseil, sans jamais s’y substituer.</p>
     </div>
     <ul class="engagements">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h18M5 9V20h14V9M9 13h6"/></svg><div><b>Votre catalogue, vos marques</b><span>Vous choisissez les produits proposés, leur emplacement en rayon et l’affichage des prix. Aucune vente n’est renvoyée vers une parapharmacie en ligne.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><div><b>Des garde-fous de santé</b><span>Jamais de médicament dans le catalogue, pas de diagnostic, renvoi vers le médecin dès qu’un signe l’impose, et le 15 ou le 112 en cas d’urgence.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>Une IA qui le dit</b><span>Elle se présente toujours comme une intelligence artificielle et ne se fait jamais passer pour un pharmacien. Le conseil pharmaceutique reste celui de votre équipe.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 018 0v3"/></svg><div><b>Des questions qui restent privées</b><span>Une réservation transmet un prénom, un téléphone et des produits, jamais la question de santé. La borne s’efface seule après chaque patient.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9h18M5 9V20h14V9M9 13h6"/></svg><div><b>Votre catalogue, vos références</b><span>Vous choisissez les produits, les gammes et les marques proposés, ainsi que l’affichage des prix. Aucune vente n’est renvoyée vers un site extérieur.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8M12 8v8"/></svg><div><b>Une pharmacienne virtuelle à votre image</b><span>Nom de l’officine, couleurs, message d’accueil, suggestions : elle se présente aux couleurs de votre pharmacie.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg><div><b>Des garde-fous de santé</b><span>Jamais de médicament dans le catalogue, pas de diagnostic, une orientation vers le médecin dès qu’un signe l’impose, et le 15 ou le 112 en cas d’urgence.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h16M12 4v16" stroke-linecap="round"/></svg><div><b>Votre indépendance professionnelle</b><span>Les recommandations s’appuient uniquement sur les références que vous avez retenues. Le conseil pharmaceutique reste le vôtre.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.5-5 6.5-5s5.5 1.5 6.5 5M16 4.5a3.5 3.5 0 010 7"/></svg><div><b>Complémentaire de votre équipe</b><span>Elle prend en charge les questions courantes et oriente vers le comptoir. Elle ne remplace ni votre équipe, ni l’acte pharmaceutique.</span></div></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><div><b>Une intelligence artificielle, clairement identifiée</b><span>Elle se présente toujours comme une IA, complémentaire des professionnels de santé, et ne se fait jamais passer pour un pharmacien.</span></div></li>
     </ul>
   </div>
 </section>
 
-<!-- 8. Nouvelles missions -->
-<section class="metier" aria-labelledby="h-missions">
-  <div class="l">
-    <h2 id="h-missions">Vos nouvelles missions méritent plus de visibilité.</h2>
-    <p class="lead">Vaccination, dépistages, entretiens, bilans de prévention : vos patients ne savent pas toujours ce que vous proposez. Faire connaître ces services au moment où le patient pose sa question est la prochaine étape de My Pharma IA. Cette fonction est en préparation : elle n’est pas encore disponible, et nous la construisons avec les premières officines partenaires.</p>
-  </div>
-</section>
-
-<!-- 9. Groupements -->
+<!-- 7. Groupements -->
 <section class="reseau" id="reseau" aria-labelledby="h-reseau">
   <svg class="carte-reseau" viewBox="0 0 200 200" aria-hidden="true"><g fill="#19c26b"><circle cx="40" cy="50" r="4"/><circle cx="90" cy="30" r="4"/><circle cx="150" cy="60" r="4"/><circle cx="70" cy="110" r="4"/><circle cx="130" cy="120" r="4"/><circle cx="100" cy="170" r="4"/><circle cx="170" cy="150" r="4"/></g><g stroke="#19c26b" stroke-width="1"><path d="M40 50L90 30L150 60L130 120L100 170M70 110L130 120L170 150M40 50L70 110"/></g></svg>
   <div class="l">
@@ -637,10 +616,10 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
   </div>
 </section>
 
-<!-- 10. Installation -->
+<!-- 8. Installation -->
 <section class="installer" id="installer" aria-labelledby="h-installer">
   <div class="l">
-    <h2 id="h-installer">En place en une journée.</h2>
+    <h2 id="h-installer">Une installation simple, accompagnée.</h2>
     <div class="bloc">
       <h3>Sur le site de l’officine</h3>
       <ul class="etapes-install">
@@ -652,36 +631,17 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     <div class="bloc">
       <h3>En borne dans l’officine</h3>
       <ul>
-        <li>Borne totem 22 pouces achetée par l’officine (nous conseillons le modèle et installons tout), ou votre propre écran tactile</li>
-        <li>Écran d’accueil à votre nom, effacement automatique après chaque patient</li>
-        <li>Emplacement des produits en rayon et code à donner au comptoir</li>
+        <li>Installation sur une borne tactile 22 pouces ou sur votre propre écran tactile compatible</li>
+        <li>Interface personnalisée aux couleurs et à l’identité de votre officine</li>
+        <li>Votre catalogue intégré, avec les produits et les gammes que vous avez sélectionnés</li>
+        <li>Effacement automatique de la session après chaque utilisation</li>
       </ul>
+      <p class="petit">La borne est achetée par l’officine, en plus de l’abonnement. Nous vous conseillons sur le modèle et assurons l’installation. Aucune connexion à votre logiciel de caisse n’est nécessaire.</p>
     </div>
   </div>
 </section>
 
-<!-- 11. FAQ -->
-<section class="faq" id="faq" aria-labelledby="h-faq">
-  <div class="l">
-    <div><h2 id="h-faq">Vos questions, nos réponses.</h2><p class="lead">Une autre question ? Écrivez à <a href="mailto:contact@mypharmaia.com">contact@mypharmaia.com</a>.</p></div>
-    <div>
-      <details><summary>La pharmacienne virtuelle remplace-t-elle mon équipe ?</summary><p>Non. Elle prend en charge les questions simples du quotidien et prépare le passage au comptoir. Le conseil pharmaceutique, la délivrance et la vente restent assurés par votre équipe.</p></details>
-      <details><summary>Est-ce bien une intelligence artificielle ?</summary><p>Oui, et elle le dit. Elle se présente toujours comme une IA et ne se fait jamais passer pour un pharmacien.</p></details>
-      <details><summary>Peut-elle conseiller des médicaments ?</summary><p>Non. Son catalogue ne contient aucun médicament. Pour un médicament, elle invite le patient à en parler au comptoir.</p></details>
-      <details><summary>Que fait-elle face à un symptôme inquiétant ?</summary><p>Elle ne pose pas de diagnostic. Dès qu’un signe l’impose, elle oriente vers un médecin, et vers le 15 ou le 112 en cas d’urgence.</p></details>
-      <details><summary>Quels produits propose-t-elle ?</summary><p>Uniquement ceux que vous avez choisis, avec leur emplacement en rayon. Vous décidez aussi d’afficher ou non les prix.</p></details>
-      <details><summary>Que deviennent les données des patients ?</summary><p>Une réservation transmet un prénom, un téléphone et la liste des produits, jamais la question de santé. La borne s’efface automatiquement après chaque patient.</p></details>
-      <details><summary>Faut-il refaire mon site ?</summary><p>Non. Une ligne de code suffit, sur n’importe quel site. Nous la transmettons à votre prestataire ou l’ajoutons avec vous.</p></details>
-      <details><summary>Et si je n’ai pas de site ?</summary><p>La borne fonctionne seule, dans votre officine. Vous pourrez ajouter le site plus tard.</p></details>
-      <details><summary>Faut-il acheter la borne ?</summary><p>Vous pouvez acheter la borne totem que nous installons, ou utiliser votre propre écran tactile en mode kiosque.</p></details>
-      <details><summary>Combien cela coûte-t-il ?</summary><p>Un abonnement mensuel, selon que vous choisissez le site, la borne ou les deux. Nous vous communiquons le tarif lors de la démonstration.</p></details>
-      <details><summary>Peut-on mesurer les résultats ?</summary><p>Un suivi chiffré de l’activité (échanges, produits proposés, réservations) est en préparation ; il n’est pas encore disponible. Nous faisons le point avec vous après la mise en place.</p></details>
-      <details><summary>Je fais partie d’un groupement. Comment ça se passe ?</summary><p>La pharmacienne virtuelle peut être déployée aux couleurs du groupement, avec un catalogue commun que chaque officine ajuste. Parlons-en lors d’une démonstration.</p></details>
-    </div>
-  </div>
-</section>
-
-<!-- 12. Final + formulaire -->
+<!-- 9. Final + formulaire -->
 <section class="contact" id="contact" aria-labelledby="h-contact">
   <div class="l">
     <div class="intro">
@@ -704,9 +664,28 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     </form>
   </div>
 </section>
+<!-- 10. FAQ -->
+<section class="faq" id="faq" aria-labelledby="h-faq">
+  <div class="l">
+    <div><h2 id="h-faq">Questions fréquentes.</h2><p class="lead">Une autre question ? Écrivez à <a href="mailto:contact@mypharmaia.com">contact@mypharmaia.com</a>.</p></div>
+    <div>
+      <details><summary>La pharmacienne virtuelle remplace-t-elle mon équipe ?</summary><p>Non. Elle prend en charge une partie des questions courantes et oriente vers le comptoir. Le conseil pharmaceutique, la délivrance et la vente restent assurés par votre équipe.</p></details>
+      <details><summary>Est-ce bien une intelligence artificielle ?</summary><p>Oui. Elle se présente toujours comme une IA et ne se fait jamais passer pour un pharmacien.</p></details>
+      <details><summary>Peut-elle conseiller des médicaments ?</summary><p>Non. Son catalogue ne contient aucun médicament. Pour un médicament, elle invite le patient à en parler à l’équipe.</p></details>
+      <details><summary>Que fait-elle face à un symptôme inquiétant ?</summary><p>Elle ne pose pas de diagnostic. Dès qu’un signe l’impose, elle oriente vers un médecin, et vers le 15 ou le 112 en cas d’urgence.</p></details>
+      <details><summary>Que deviennent les données des patients ?</summary><p>Sur votre site, une demande de réservation transmet à votre équipe un prénom, un téléphone et la liste des produits, jamais la question de santé. Sur la borne, la session s’efface automatiquement après chaque patient.</p></details>
+      <details><summary>Comment fonctionne la réservation depuis mon site ?</summary><p>Le patient envoie une demande de réservation ; votre équipe la reçoit et le rappelle. Elle n’est pas confirmée automatiquement et n’est pas reliée à votre stock.</p></details>
+      <details><summary>Faut-il refaire mon site ?</summary><p>Non. Une ligne de code suffit, sur n’importe quel site. Nous la transmettons à votre prestataire ou l’ajoutons avec vous.</p></details>
+      <details><summary>Et si je n’ai pas de site ?</summary><p>La borne fonctionne seule, dans votre officine. Vous pourrez ajouter le site plus tard.</p></details>
+      <details><summary>Faut-il acheter la borne ?</summary><p>Vous pouvez acheter la borne tactile que nous installons, ou utiliser votre propre écran tactile compatible. Le matériel n’est pas inclus dans l’abonnement.</p></details>
+      <details><summary>Combien cela coûte-t-il ?</summary><p>Un abonnement mensuel, selon que vous choisissez le site, la borne ou les deux. Nous vous présentons le tarif lors de la démonstration.</p></details>
+      <details><summary>Je fais partie d’un groupement. Comment ça se passe ?</summary><p>La pharmacienne virtuelle peut être déployée aux couleurs du groupement, avec un catalogue commun que chaque officine ajuste.</p></details>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer><div class="l"><span>My Pharma IA Pro, l’assistante conseil des officines.</span><span><a href="https://mypharmaia.com/mentions-legales.html">Mentions légales</a> &nbsp; <a href="https://mypharmaia.com/confidentialite.html">Confidentialité</a> &nbsp; <a href="#" data-cookie-settings>Cookies</a> &nbsp; <a href="mailto:contact@mypharmaia.com">contact@mypharmaia.com</a></span></div></footer>
+<footer><div class="l"><span>My Pharma IA Pro, la pharmacienne virtuelle des officines.</span><span><a href="https://mypharmaia.com/mentions-legales.html">Mentions légales</a> &nbsp; <a href="https://mypharmaia.com/confidentialite.html">Confidentialité</a> &nbsp; <a href="#" data-cookie-settings>Cookies</a> &nbsp; <a href="mailto:contact@mypharmaia.com">contact@mypharmaia.com</a></span></div></footer>
 
 <script>
 
@@ -730,13 +709,19 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     m.innerHTML = h;
   });
 })();
+/* Menu mobile */
+(function () {
+  var t = document.querySelector('.tete'), b = t.querySelector('.menu-btn');
+  b.addEventListener('click', function () { var o = t.classList.toggle('ouvert'); b.setAttribute('aria-expanded', o); });
+  t.querySelectorAll('nav a').forEach(function (a) { a.addEventListener('click', function () { t.classList.remove('ouvert'); b.setAttribute('aria-expanded', 'false'); }); });
+})();
 /* En-tête : filet au défilement */
 (function () { var t = document.querySelector('.tete'); addEventListener('scroll', function () { t.classList.toggle('ombre', scrollY > 10); }, { passive: true }); })();
 /* Onglets de démo */
 (function () {
   var tabs = document.querySelectorAll('[role=tab]'), essai = document.getElementById('essai');
-  var textes = { 't-site': 'Cliquez sur le visage de la pharmacienne virtuelle en bas à droite du site, puis sur une suggestion. Pharmacie fictive, réponses générées par l’IA de démonstration.',
-                 't-borne': 'Touchez l’écran de la borne, puis une suggestion. Ajoutez un produit et ouvrez « Ma liste » pour voir le code comptoir. Pharmacie fictive, réponses générées par l’IA de démonstration.' };
+  var textes = { 't-site': 'Cliquez sur le visage de la pharmacienne virtuelle en bas à droite du site, puis sur une suggestion. Pharmacie fictive, réponses générées par une intelligence artificielle.',
+                 't-borne': 'Touchez l’écran de la borne, puis une suggestion ou le micro. Pharmacie fictive, réponses générées par une intelligence artificielle.' };
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
       tabs.forEach(function (u) { var on = u === t; u.setAttribute('aria-selected', on); document.getElementById(u.getAttribute('aria-controls')).hidden = !on; });
@@ -761,7 +746,7 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
   var nb = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
   var S = { prudent: { borne: 15, site: 10, conv: 50, min: 2 }, central: { borne: 40, site: 15, conv: 60, min: 3 }, ambitieux: { borne: 60, site: 25, conv: 70, min: 4 } };
   var sc = S.prudent;
-  var u = { pass: '', jours: ' j', visites: '', panier: ' €', marge: ' %', cout: ' €/h' };
+  var u = { pass: '', jours: ' j', visites: '', panier: ' €', marge: ' %', cout: ' €/h', abo: ' €' };
   function v(k) { return k in sc ? sc[k] : parseFloat($('s-' + k).value); }
   function calc() {
     Object.keys(u).forEach(function (k) { $('s-' + k).previousElementSibling.value = nb.format(v(k)) + u[k]; });
@@ -770,12 +755,13 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     var ca = ach * v('panier');
     var mg = ca * v('marge') / 100;
     var h = eb * v('min') / 60;
-    $('r-ech').textContent = nb.format(eb + es);
-    $('r-ventes').textContent = nb.format(ach);
+    var parVente = v('panier') * v('marge') / 100;
     $('r-ca').textContent = nb.format(ca) + ' €';
-    $('r-h').textContent = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(h) + ' h';
-    $('r-temps').textContent = nb.format(h * v('cout')) + ' €';
     $('r-an').textContent = nb.format(mg * 12) + ' €';
+    $('r-seuil').textContent = parVente > 0 ? nb.format(Math.ceil(v('abo') / parVente)) : '–';
+    $('r-ventes').textContent = nb.format(ach);
+    $('r-h').textContent = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(h) + ' h';
+    $('r-hl').textContent = 'libérées par mois pour l’équipe, soit ' + nb.format(h * v('cout')) + ' € de temps valorisé';
   }
   var bs = document.querySelectorAll('.scen-c');
   bs.forEach(function (b) {

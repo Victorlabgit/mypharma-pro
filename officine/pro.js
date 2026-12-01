@@ -1,4 +1,4 @@
-/* Pro : chargé AVANT officine.js. Réservation (site) ou liste + code comptoir (borne), veille de la borne,
+/* Pro : chargé AVANT officine.js. Demande de réservation (site) ou liste (borne), veille de la borne,
    réponses de démonstration hors ligne. Copié tel quel dans pro/officine/ par build_pro.py. */
 (function () {
   'use strict';
@@ -52,7 +52,7 @@
     $('tiroir-titre-rayon').textContent = 'Le rayon conseil : ' + r.titre;
     $('tiroir-produits').innerHTML = '<div class="liste">' + r.produits.map(function (p) {
       return '<div class="ligne">' + (p.img ? '<img class="vignette" src="' + esc(p.img) + '" alt="" loading="lazy">' : '<span class="vignette vignette--c" style="background:' + esc(p.c1) + '"></span>') +
-        '<span class="liste__txt">' + esc(p.nom) + '<br><small>' + esc(BORNE && p.emplacement ? '📍 ' + p.emplacement : p.pour) + '</small></span>' +
+        '<span class="liste__txt">' + esc(p.nom) + '<br><small>' + esc(p.pour) + '</small></span>' +
         '<button type="button" class="mini-ajout' + (dans(p.nom) ? ' ok' : '') + '" data-ajout="' + esc(p.nom) + '">' + (dans(p.nom) ? '✓' : '+') + '</button></div>';
     }).join('') + '</div>';
   };
@@ -80,22 +80,21 @@
     ouvrir.addEventListener('click', function () { dessinerPanier(); tiroir.classList.add('ouvert'); });
     $('fermer').addEventListener('click', function () { tiroir.classList.remove('ouvert'); });
 
-    function code() { var s = panier.map(function (p) { return p.nom; }).join('|'), h = 0; for (var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return 'MP-' + String(h % 10000).padStart(4, '0'); }
     function dessinerPanier(etat) {
       var z = $('panier');
       var titre = '<h2>' + CTA + '</h2>';
-      if (etat === 'envoye') { z.innerHTML = titre + '<p class="merci">C’est envoyé ✓ La ' + esc(C.nom) + ' vous rappelle dès que votre commande est prête.</p>'; return; }
+      if (etat === 'envoye') { z.innerHTML = titre + '<p class="merci">Demande envoyée ✓ L’équipe de la ' + esc(C.nom) + ' vous rappelle pour confirmer la disponibilité.</p>'; return; }
       if (etat === 'erreur') { z.innerHTML = titre + '<p class="petit">Envoi impossible pour le moment. ' + (C.telephone ? 'Appelez la pharmacie au ' + esc(C.telephone) + '.' : 'Réessayez dans un instant.') + '</p>'; return; }
       if (!panier.length) { z.innerHTML = titre + '<p class="petit">Votre liste est vide. Touchez « ' + esc(C.cta) + ' » sous un produit du rayon.</p>'; return; }
       var liste = '<ul class="panier">' + panier.map(function (p) {
-        return '<li><span>' + esc(p.nom) + (BORNE && p.emplacement ? '<small>📍 ' + esc(p.emplacement) + '</small>' : '') + '</span><button type="button" class="retirer" data-ajout="' + esc(p.nom) + '" aria-label="Retirer ' + esc(p.nom) + '">✕</button></li>';
+        return '<li><span>' + esc(p.nom) + '' + '</span><button type="button" class="retirer" data-ajout="' + esc(p.nom) + '" aria-label="Retirer ' + esc(p.nom) + '">✕</button></li>';
       }).join('') + '</ul>';
       if (BORNE) {
-        z.innerHTML = titre + liste + '<p class="code">Code à donner au comptoir <b>' + code() + '</b></p><p class="petit">Vous pouvez aussi prendre l’écran en photo. Rien n’est enregistré : tout s’efface après votre passage.</p><button type="button" class="btn" id="terminer">Terminer et effacer</button>';
+        z.innerHTML = titre + liste + '<p class="petit">Montrez cette liste à l’équipe ou prenez l’écran en photo. Rien n’est enregistré : tout s’efface après votre passage.</p><button type="button" class="btn" id="terminer">Terminer et effacer</button>';
         $('terminer').addEventListener('click', remiseAZero);
       } else {
         z.innerHTML = titre + liste + '<form id="resa" class="resa"><label>Prénom<input name="prenom" required maxlength="60" autocomplete="given-name"></label><label>Téléphone<input name="tel" type="tel" required maxlength="20" autocomplete="tel"></label>' +
-          '<p class="petit">La pharmacie vous rappelle quand c’est prêt. Elle reçoit votre prénom, votre téléphone et cette liste, jamais votre question.' + (C.confidentialite ? ' <a href="' + esc(C.confidentialite) + '" target="_blank" rel="noopener">Confidentialité</a>' : '') + '</p><button class="btn">Envoyer la réservation</button></form>';
+          '<p class="petit">Votre demande est transmise à l’équipe de la pharmacie, qui vous rappelle pour confirmer. Elle reçoit votre prénom, votre téléphone et cette liste, jamais votre question.' + (C.confidentialite ? ' <a href="' + esc(C.confidentialite) + '" target="_blank" rel="noopener">Confidentialité</a>' : '') + '</p><button class="btn">Envoyer la demande</button></form>';
         $('resa').addEventListener('submit', function (e) { e.preventDefault(); envoyer(new FormData(e.target)); });
       }
     }

@@ -36,7 +36,7 @@
         "demange",
         "peau"
       ],
-      "emplacement": "Rayon B · Dermo",
+      "emplacement": "",
       "couleur": "#6aa7a0",
       "rayon": "Peau sèche",
       "forme": "pot"
@@ -50,7 +50,7 @@
         "huile lavante",
         "douche"
       ],
-      "emplacement": "Rayon B · Dermo",
+      "emplacement": "",
       "couleur": "#8fb39a",
       "rayon": "Peau sèche",
       "forme": "flacon"
@@ -65,7 +65,7 @@
         "crevasse",
         "creme mains"
       ],
-      "emplacement": "Rayon B · Mains",
+      "emplacement": "",
       "couleur": "#c98f7a",
       "rayon": "Peau sèche",
       "forme": "tube"
@@ -80,7 +80,7 @@
         "eau de mer",
         "mouch"
       ],
-      "emplacement": "Rayon A · Hiver",
+      "emplacement": "",
       "couleur": "#5fa8d3",
       "rayon": "Nez bouché, rhume",
       "forme": "spray"
@@ -94,7 +94,7 @@
         "rhume",
         "nez"
       ],
-      "emplacement": "Caisse",
+      "emplacement": "",
       "couleur": "#9bc4b0",
       "rayon": "Nez bouché, rhume",
       "forme": "boite"
@@ -109,7 +109,7 @@
         "miel",
         "voix"
       ],
-      "emplacement": "Rayon A · Hiver",
+      "emplacement": "",
       "couleur": "#d9a23b",
       "rayon": "Gorge et voix",
       "forme": "pot"
@@ -123,7 +123,7 @@
         "tisane",
         "toux"
       ],
-      "emplacement": "Rayon A · Hiver",
+      "emplacement": "",
       "couleur": "#7aa36b",
       "rayon": "Gorge et voix",
       "forme": "boite"
@@ -137,7 +137,7 @@
         "solaire",
         "plage"
       ],
-      "emplacement": "Rayon C · Solaire",
+      "emplacement": "",
       "couleur": "#f0a64a",
       "rayon": "Soleil",
       "forme": "tube"
@@ -151,7 +151,7 @@
         "apres soleil",
         "coup de soleil"
       ],
-      "emplacement": "Rayon C · Solaire",
+      "emplacement": "",
       "couleur": "#e98a6b",
       "rayon": "Soleil",
       "forme": "tube"
@@ -166,7 +166,7 @@
         "change",
         "fesses"
       ],
-      "emplacement": "Rayon D · Bébé",
+      "emplacement": "",
       "couleur": "#f2c6a0",
       "rayon": "Bébé",
       "forme": "flacon"
@@ -180,7 +180,7 @@
         "creme change",
         "fesses rouges"
       ],
-      "emplacement": "Rayon D · Bébé",
+      "emplacement": "",
       "couleur": "#9cc7e0",
       "rayon": "Bébé",
       "forme": "tube"
