@@ -360,7 +360,8 @@
   $('reset').addEventListener('click', () => { taire(); HIST = []; $('vous').textContent = ''; fermerRayon(); accueil(); });
   // Bonjour à l'oral : tout de suite si le navigateur l'autorise, sinon au premier geste du visiteur
   let bonjourDit = false;
-  const direBonjour = () => { if (bonjourDit || HIST.length || !son) return; bonjourDit = true; dire(ACCUEIL); };
+  const direBonjour = () => { if (CFG.pro) return; // Pro : bonjour géré par pro.js (borne : après « Commencer » ; site : par le widget)
+    if (bonjourDit || HIST.length || !son) return; bonjourDit = true; dire(ACCUEIL); };
   const bonjourGeste = () => {
     document.removeEventListener('pointerdown', bonjourGeste, true); document.removeEventListener('keydown', bonjourGeste, true);
     if (!voixOk) { bonjourDit = false; setTimeout(() => { if (!occupe) direBonjour(); }, 250); }
