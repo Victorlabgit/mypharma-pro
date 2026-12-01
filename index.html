@@ -382,6 +382,26 @@ h2{max-width:20ch}
 }
 div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
 @media (min-width:961px){.leviers div b,.benef li b,.flux h4{line-height:1.3;min-height:2.6em}}
+/* offre */
+.offre{padding:96px 0;background:#fff}
+.formules{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;align-items:stretch}
+.formule{background:var(--mineral);border-radius:22px;padding:28px 26px;display:flex;flex-direction:column;position:relative}
+.formule h3{font-size:22px}
+.formule .prix{margin:10px 0 18px;color:var(--gris);font-size:15px}
+.formule .prix b{font:700 40px/1 var(--display);color:var(--encre);letter-spacing:-.01em;margin-right:6px}
+.formule ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.formule li{padding-left:24px;position:relative;font-size:15.5px;color:#2c3d35}
+.formule li::before{content:"";position:absolute;left:0;top:.45em;width:12px;height:7px;border-left:2px solid var(--officine);border-bottom:2px solid var(--officine);transform:rotate(-45deg)}
+.formule .note{margin-top:auto;padding-top:18px;font-size:13px;color:var(--gris)}
+.formule--phare{background:var(--encre);color:#fff}
+.formule--phare .prix,.formule--phare li{color:#c9d8d0}
+.formule--phare .prix b{color:var(--led)}
+.formule--phare li::before{border-color:var(--led)}
+.badge{position:absolute;top:-12px;left:26px;background:var(--led);color:var(--encre);font-size:13px;font-weight:600;border-radius:999px;padding:4px 12px;margin:0}
+.reseau-offre{margin-top:18px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--blouse);border-radius:18px;padding:20px 26px}
+.reseau-offre b{display:block;font:700 18px var(--display);margin-bottom:2px}
+.reseau-offre p{color:#2c3d35}
+@media (max-width:960px){.formules{grid-template-columns:1fr;gap:26px}}
 </style>
 <script defer src="/consent-ga.js" data-ga="G-MGR4RYZDSX" data-lang="fr" data-bg="#ffffff" data-fg="#13241d" data-border="#dfe6e2" data-shadow="0 10px 30px rgba(19,36,29,.14)" data-radius="16px" data-font="'Public Sans',system-ui,sans-serif" data-btn-radius="999px" data-yes-bg="#0e6b4f" data-yes-fg="#ffffff" data-no-fg="#0e6b4f" data-no-border="#0e6b4f" data-link="#0e6b4f" data-privacy="https://mypharmaia.com/confidentialite.html"></script>
 </head>
@@ -391,7 +411,7 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     <a class="marque" href="#haut"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 3h18v18h18v18H39v18H21V39H3V21h18z" fill="currentColor"/></svg>My Pharma IA <span>Pro</span></a>
     <button type="button" class="menu-btn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
     <nav aria-label="Navigation" id="menu">
-      <a href="#demo">La solution</a><a href="#ca">Chiffre d’affaires</a><a href="#simulateur">Simulateur</a><a href="#reseau">Groupements</a><a href="#faq">FAQ</a>
+      <a href="#demo">La solution</a><a href="#ca">Chiffre d’affaires</a><a href="#simulateur">Simulateur</a><a href="#reseau">Groupements</a><a href="#offre">Offre</a><a href="#faq">FAQ</a>
       <a class="btn btn--plein" href="#contact">Réserver une démonstration</a>
     </nav>
   </div>
@@ -644,6 +664,51 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
   </div>
 </section>
 
+<!-- 8 bis. Offre -->
+<section class="offre" id="offre" aria-labelledby="h-offre">
+  <div class="l">
+    <h2 id="h-offre">Une offre de lancement simple.</h2>
+    <p class="lead">Un abonnement mensuel, au tarif de lancement. Choisissez le site, la borne ou les deux.</p>
+    <div class="formules">
+      <article class="formule">
+        <h3>Site</h3>
+        <p class="prix"><b>69 €</b> HT par mois</p>
+        <ul>
+          <li>La pharmacienne virtuelle sur votre site, 24h/24 et 7j/7</li>
+          <li>Vos produits, vos gammes et vos marques</li>
+          <li>Demandes de réservation transmises à votre équipe</li>
+          <li>Personnalisation à vos couleurs</li>
+        </ul>
+      </article>
+      <article class="formule formule--phare">
+        <p class="badge">Le plus complet</p>
+        <h3>Site et borne</h3>
+        <p class="prix"><b>149 €</b> HT par mois</p>
+        <ul>
+          <li>Tout le contenu des formules Site et Borne</li>
+          <li>Une seule pharmacienne virtuelle, en ligne et en officine</li>
+          <li>Un catalogue commun aux deux</li>
+        </ul>
+      </article>
+      <article class="formule">
+        <h3>Borne</h3>
+        <p class="prix"><b>99 €</b> HT par mois</p>
+        <ul>
+          <li>La pharmacienne virtuelle dans votre espace de vente, avec la voix</li>
+          <li>Vos produits, vos gammes et vos marques</li>
+          <li>Effacement de la session après chaque patient</li>
+          <li>Personnalisation à vos couleurs</li>
+        </ul>
+        <p class="note">Matériel en plus : borne tactile 22 pouces à 3 000 € HT, livrée et installée, ou votre propre écran tactile compatible.</p>
+      </article>
+    </div>
+    <div class="reseau-offre">
+      <p><b>Groupements et enseignes</b> Un tarif réseau pour l’ensemble de vos adhérents, selon le nombre d’officines.</p>
+      <a class="btn btn--plein" href="#contact" data-profil="Groupement ou enseigne">Demander le tarif réseau</a>
+    </div>
+  </div>
+</section>
+
 <!-- 9. Final + formulaire -->
 <section class="contact" id="contact" aria-labelledby="h-contact">
   <div class="l">
@@ -681,7 +746,7 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
       <details><summary>Faut-il refaire mon site ?</summary><p>Non. Une ligne de code suffit, sur n’importe quel site. Nous la transmettons à votre prestataire ou l’ajoutons avec vous.</p></details>
       <details><summary>Et si je n’ai pas de site ?</summary><p>La borne fonctionne seule, dans votre officine. Vous pourrez ajouter le site plus tard.</p></details>
       <details><summary>Faut-il acheter la borne ?</summary><p>Vous pouvez acheter la borne tactile que nous installons, ou utiliser votre propre écran tactile compatible. Le matériel n’est pas inclus dans l’abonnement.</p></details>
-      <details><summary>Combien cela coûte-t-il ?</summary><p>Un abonnement mensuel, selon que vous choisissez le site, la borne ou les deux. Nous vous présentons le tarif lors de la démonstration.</p></details>
+      <details><summary>Combien cela coûte-t-il ?</summary><p>En offre de lancement : 69 € HT par mois pour le site, 99 € HT pour la borne, 149 € HT pour les deux. Le matériel de la borne est en plus si vous n’utilisez pas votre propre écran. Les groupements bénéficient d’un tarif réseau.</p></details>
       <details><summary>Je fais partie d’un groupement. Comment ça se passe ?</summary><p>La pharmacienne virtuelle peut être déployée aux couleurs du groupement, avec un catalogue commun que chaque officine ajuste.</p></details>
     </div>
   </div>
