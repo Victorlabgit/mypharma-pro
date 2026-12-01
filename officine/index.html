@@ -56,6 +56,7 @@
  <path id="sourire" d="M180 272 Q200 284 220 272" stroke="#b5605a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
  <ellipse id="bouche" cx="200" cy="276" rx="11" ry="0" fill="#8e3b35"/>
 </svg></div>
+  <button type="button" class="son" id="son" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ondes" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="barre" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Voix activée</span></button>
   <div class="comptoir" aria-hidden="true"><div class="comptoir__plateau"></div></div>
   <div class="deco deco--1" aria-hidden="true"></div><div class="deco deco--2" aria-hidden="true"></div><div class="deco deco--plante" aria-hidden="true"></div>
 
@@ -76,15 +77,16 @@
     <div id="vous" class="vous"></div>
     <div class="puces" id="puces"></div>
     <form id="f" class="saisie" autocomplete="off">
-      <button id="micro" type="button" class="micro" title="Couper l'écoute" aria-label="Écoute du micro (activer ou couper)" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button id="micro" type="button" class="micro" data-etat="attente" aria-live="polite" hidden>
+        <span class="micro__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="micro__barre" d="M4 4l16 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="micro__ondes" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="micro__txt">Parler</span></button>
       <label class="sr" for="q">Décrivez ce que vous ressentez</label>
       <input id="q" placeholder="Décrivez ce que vous ressentez…" enterkeyhint="send" maxlength="600">
       <button id="envoi" type="submit" class="envoi" aria-label="Envoyer">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l16-8-6 16-2.5-6.5z" fill="currentColor"/></svg></button>
     </form>
     <div class="ctrl__bas">
-      <button type="button" class="lien-mini son" id="son" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path class="ondes" d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="barre" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Voix activée</span></button>
       <button type="button" class="lien-mini" id="reset">↺ Nouvelle visite</button>
       <button type="button" class="lien-mini" id="ouvrir">Ma réservation ›</button>
     </div>

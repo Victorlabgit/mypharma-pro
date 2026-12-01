@@ -175,7 +175,7 @@
   .rayon__tete{background:rgba(255,255,255,.88);border-radius:14px 14px 0 0;padding:8px 10px 6px;margin-bottom:-1px}
 }
 @media (prefers-reduced-motion:reduce){.carte3d,.carte3d__reflet,.objet3d,.lea-wrap,.neon .croix{animation:none}.prod{animation:none;opacity:1;transform:none}}
-@media (max-width:600px){.ctrl__bas{gap:12px}.lien-mini{font-size:11px;letter-spacing:.03em;white-space:nowrap}.son span{display:none}.son svg{width:20px;height:20px}}
+@media (max-width:600px){.ctrl__bas{gap:12px}.lien-mini{font-size:11px;letter-spacing:.03em;white-space:nowrap}}
 
 /* Rayon : jusqu'à 4 produits + accès au rayon complet */
 .prod:nth-child(4){animation-delay:.36s}
@@ -189,6 +189,43 @@
 .carte3d img[src*="openbeautyfacts"]{object-fit:contain;background:#fff;padding:8px 8px 26px;box-sizing:border-box}
 .prod__nom{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .tiroir .vignette{object-fit:contain;background:#fff}
+/* ---------- bouton micro : texte d'état + couleur (remplace l'ancienne icône seule) */
+.micro{width:auto;min-width:44px;padding:0 16px 0 12px;border-radius:30px;gap:8px;display:inline-flex;align-items:center;font:600 14px Inter,sans-serif;white-space:nowrap;animation:none;box-shadow:none}
+.micro.on,.micro.coupe{animation:none}
+.micro__ico{display:grid;place-items:center}.micro__ico svg{width:20px;height:20px;fill:currentColor}
+.micro__barre{display:none}
+.micro__ondes{display:none;align-items:center;gap:3px;height:18px}
+.micro__ondes i{width:3px;height:6px;border-radius:2px;background:currentColor;animation:onde 1s ease-in-out infinite}
+.micro__ondes i:nth-child(2){animation-delay:.15s}.micro__ondes i:nth-child(3){animation-delay:.3s}.micro__ondes i:nth-child(4){animation-delay:.45s}
+@keyframes onde{0%,100%{height:5px}50%{height:16px}}
+/* attente : invitation à parler */
+.micro[data-etat="attente"]{background:#1f5c44;color:#fff;box-shadow:0 4px 14px rgba(31,92,68,.3)}
+.micro[data-etat="attente"]:hover{background:#174a36}
+/* écoute : micro ouvert, ondes calmes + halo */
+.micro[data-etat="ecoute"]{background:#2fa36b;color:#fff;box-shadow:0 0 0 0 rgba(47,163,107,.45);animation:halo 1.8s ease-out infinite}
+.micro[data-etat="ecoute"] .micro__ondes,.micro[data-etat="entend"] .micro__ondes{display:inline-flex}
+.micro[data-etat="ecoute"] .micro__ondes i{animation-duration:1.8s;opacity:.75}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(47,163,107,.45)}100%{box-shadow:0 0 0 14px rgba(47,163,107,0)}}
+/* entend : la personne parle, ondes rapides */
+.micro[data-etat="entend"]{background:#e8742c;color:#fff;box-shadow:0 0 0 6px rgba(232,116,44,.2)}
+.micro[data-etat="entend"] .micro__ondes i{animation-duration:.55s}
+/* pause : elle répond */
+.micro[data-etat="pause"]{background:#e9eee9;color:#4d5d54}
+/* coupé : micro barré */
+.micro[data-etat="coupe"]{background:#fff;color:#a14a3c;border:1.5px solid #e2c6c0}
+.micro[data-etat="coupe"] .micro__barre{display:inline}
+.micro.coupe:after{display:none}
+@media (prefers-reduced-motion:reduce){.micro__ondes i{animation:none;height:12px}.micro[data-etat="ecoute"]{animation:none}}
+@media (max-width:600px){.micro{padding:0 12px 0 10px;font-size:13px}.micro[data-etat="pause"] .micro__txt,.micro[data-etat="coupe"] .micro__txt{max-width:74px;overflow:hidden;text-overflow:ellipsis}}
+@media (max-width:600px){.micro[data-etat="ecoute"] .micro__ondes{display:none}}
+/* ---------- bouton voix : posé sur le comptoir, à droite de la pharmacienne */
+.son{position:absolute;left:calc(50% + min(15vw,190px));bottom:calc(29% + 10px);z-index:6;display:inline-flex;align-items:center;gap:8px;
+  background:#fff;color:#1f5c44;border:1.5px solid #cfe3d8;border-radius:30px;padding:9px 16px 9px 12px;font:600 14px Inter,sans-serif;cursor:pointer;
+  box-shadow:0 8px 22px rgba(31,60,45,.18);transition:background .2s,color .2s,transform .2s}
+.son:hover{transform:translateY(-2px)}
+.son svg{width:20px;height:20px}
+.son.off{background:#a14a3c;color:#fff;border-color:#a14a3c}
+@media (max-width:600px){.son{left:auto;right:10px;padding:7px 12px 7px 10px;font-size:12.5px}.son svg{width:17px;height:17px}}
 
 
 /* ===== Pro (ajouté après officine.css par build_pro.py) ===== */

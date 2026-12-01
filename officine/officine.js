@@ -52,14 +52,14 @@
     VOIX = vs.find(v => /amélie|amelie|audrey|julie|marie|denise|female|google/i.test(v.name)) || vs[0] || null;
   }
   if (window.speechSynthesis) { choisirVoix(); speechSynthesis.onvoiceschanged = choisirVoix; }
-  let parleEnCours = false;
+  let parleEnCours = false, voixOk = false;
   const finParole = () => { parleEnCours = false; boucheOff(); if (window.__reprendreEcoute) window.__reprendreEcoute(); };
   function dire(t) {
     if (!son || !window.speechSynthesis || !t) { finParole(); return; }
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(t); u.lang = 'fr-FR'; if (VOIX) u.voice = VOIX;
-      u.onstart = () => { parleEnCours = true; boucheOn(); };
+      u.onstart = () => { parleEnCours = true; voixOk = true; boucheOn(); };
       u.onend = finParole; u.onerror = finParole;
       if (window.__pauseEcoute) window.__pauseEcoute();
       parleEnCours = true; speechSynthesis.speak(u);
@@ -147,6 +147,15 @@
     });
     return best;
   }
+  // Produits des marchands partenaires (hors Amazon) : prioritaires quand la pharmacienne cite un produit qu'ils vendent
+  const estPartenaire = p => !!(p && p.marchand && p.marchand !== 'Amazon' && p.aff);
+  const PARTENAIRES = TOUS.filter(p => estPartenaire(p) && (p.mots || []).length);
+  function partenairePour(texte) {
+    const t = ' ' + norm(texte) + ' '; let best = null, lg = 0;
+    PARTENAIRES.forEach(p => p.mots.forEach(m => { if (t.includes(m) && m.length > lg) { best = p; lg = m.length; } }));
+    return best;
+  }
+  const partenairesDabord = l => l.filter(estPartenaire).concat(l.filter(p => !estPartenaire(p)));
   const TEINTES3D = [['#5fa8d3', '#e8f3fa'], ['#6aa7a0', '#f2faf8'], ['#d9a23b', '#fbecd6'], ['#c98f7a', '#fff4ef'], ['#7aa36b', '#f1ecd2'], ['#8b7fc9', '#f1effb']];
   function generique(nom, i) {
     if (CFG.pro) return null; // Pro : uniquement les produits de la pharmacie
@@ -229,8 +238,10 @@
       const contexte = HIST.filter(m => m.role === 'user').slice(-3).map(m => m.content).join(' ') + ' ' + question + ' ' + (r.message || '') + ' ' + (r.conseil || '') + ' ' + para.join(' ');
       const trouves = rayonsPour(contexte);
       const liste = [], ajoute = p => { if (p && !liste.some(q => q.nom === p.nom)) liste.push(p); };
-      para.forEach((x, i) => ajoute(trouverProduit(x) || generique(x.trim(), i)));
+      ajoute(partenairePour(question));
+      para.forEach((x, i) => { const tp = trouverProduit(x); ajoute(estPartenaire(tp) ? tp : (partenairePour(x) || tp || generique(x.trim(), i))); });
       trouves.slice(0, 2).forEach(rx => rx.produits.forEach(ajoute));
+      const tri = partenairesDabord(liste); liste.length = 0; tri.forEach(p => liste.push(p));
       if (!liste.length && RAYON_BASE) RAYON_BASE.produits.forEach(ajoute);
       const principal = trouves[0] || (para.length ? null : RAYON_BASE);
       if (liste.length) rr = { id: principal ? principal.id : 'ia', titre: principal ? principal.titre : 'conseillé pour vous', produits: liste };
@@ -244,7 +255,8 @@
       const t = setTimeout(() => { if (monSeq === seqRayon) ouvrirRayon(base); }, 700);
       vraisProduits(termes.length ? termes : [base.titre]).then(vrais => {
         if (!vrais.length || monSeq !== seqRayon) return;
-        const fusion = { ...base, produits: vrais.slice(0, 4).concat(base.produits.filter(p => !vrais.some(v => v.nom === p.nom))).concat(vrais.slice(4)) };
+        const parts = base.produits.filter(estPartenaire), autres = base.produits.filter(p => !estPartenaire(p) && !vrais.some(v => v.nom === p.nom));
+        const fusion = { ...base, produits: parts.concat(vrais.slice(0, Math.max(0, 4 - parts.length)), autres, vrais.slice(Math.max(0, 4 - parts.length))) };
         clearTimeout(t); ouvrirRayon(fusion);
       });
     } else { seqRayon++; fermerRayon(); }
@@ -286,36 +298,57 @@
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition, micro = $('micro');
   if (SR) {
     const r = new SR(); r.lang = 'fr-FR'; r.interimResults = true; r.continuous = false;
-    let ecoute = true, actif = false, fin = '', bloque = false;
+    let ecoute = true, actif = false, fin = '', bloque = false, entend = false, demarre = false;
     try { ecoute = localStorage.getItem('mp-ecoute') !== '0'; } catch (_) {}
     micro.hidden = false;
-    const majMicro = () => { micro.classList.toggle('on', ecoute && actif); micro.classList.toggle('coupe', !ecoute);
-      micro.title = ecoute ? "Couper l'écoute" : "Réactiver l'écoute"; micro.setAttribute('aria-pressed', String(ecoute)); };
+    // États du bouton : un texte clair + une couleur, mis à jour en continu
+    const ETATS = {
+      ecoute:  ["Je vous écoute", "Le micro est ouvert : parlez. Touchez pour couper le micro."],
+      entend:  ["Je vous entends…", "Vous parlez : la question part toute seule quand vous vous arrêtez."],
+      pause:   ["Elle répond…", "Micro en pause pendant la réponse. Touchez pour l'interrompre et parler."],
+      coupe:   ["Micro coupé", "Le micro est coupé. Touchez pour parler à la pharmacienne."],
+      attente: ["Parler", "Touchez pour parler à la pharmacienne (votre navigateur demandera l'accès au micro)."],
+    };
+    const etat = () => !ecoute ? 'coupe' : actif ? (entend ? 'entend' : 'ecoute') : !demarre || bloque ? 'attente' : (occupe || parleEnCours) ? 'pause' : 'ecoute';
+    const majMicro = () => {
+      const e = etat(); if (micro.dataset.etat === e) return;
+      micro.dataset.etat = e; micro.querySelector('.micro__txt').textContent = ETATS[e][0];
+      micro.title = ETATS[e][1]; micro.setAttribute('aria-label', ETATS[e][0] + '. ' + ETATS[e][1]);
+      micro.setAttribute('aria-pressed', String(e === 'ecoute' || e === 'entend'));
+    };
+    setInterval(majMicro, 250);
     const demarrer = () => {
       if (!ecoute || bloque || actif || occupe || parleEnCours || document.hidden) return;
-      try { fin = ''; r.start(); actif = true; majMicro(); if (!$('vous').textContent || /écoute/.test($('vous').textContent)) $('vous').textContent = 'Je vous écoute… parlez quand vous voulez.'; } catch (_) {}
+      try { fin = ''; entend = false; r.start(); actif = true; demarre = true; majMicro(); if (!$('vous').textContent || /écoute|micro/i.test($('vous').textContent)) $('vous').textContent = ''; } catch (_) {}
     };
-    const arreter = () => { if (actif) { try { r.abort(); } catch (_) {} } actif = false; majMicro(); };
+    const arreter = () => { if (actif) { try { r.abort(); } catch (_) {} } actif = false; entend = false; majMicro(); };
     window.__pauseEcoute = arreter;
     window.__reprendreEcoute = () => setTimeout(demarrer, 400);
-    r.onresult = e => { let part = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += e.results[i][0].transcript + ' '; else part += e.results[i][0].transcript; } $('vous').textContent = '« ' + (fin + part).trim() + ' »'; };
+    r.onspeechstart = () => { entend = true; majMicro(); };
+    r.onspeechend = () => { entend = false; majMicro(); };
+    r.onresult = e => { entend = true; let part = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) fin += e.results[i][0].transcript + ' '; else part += e.results[i][0].transcript; } $('vous').textContent = '« ' + (fin + part).trim() + ' »'; };
     r.onerror = e => {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { bloque = true; $('vous').textContent = "Touchez l'écran ou le micro pour autoriser l'écoute (ou écrivez votre question)."; }
+      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') { bloque = true; demarre = false; $('vous').textContent = "Le micro n'est pas autorisé : touchez « Parler » puis acceptez, ou écrivez votre question."; }
     };
     r.onend = async () => {
-      actif = false; majMicro();
+      actif = false; entend = false; majMicro();
       const t = fin.trim(); fin = '';
       if (t && ecoute) { await repondre(t); if (!son || !parleEnCours) window.__reprendreEcoute(); }
       else window.__reprendreEcoute();
     };
+    const memo = v => { try { localStorage.setItem('mp-ecoute', v ? '1' : '0'); } catch (_) {} };
     micro.addEventListener('click', () => {
-      bloque = false; ecoute = !ecoute; try { localStorage.setItem('mp-ecoute', ecoute ? '1' : '0'); } catch (_) {}
-      track('ecoute-toggle', { on: ecoute ? 'oui' : 'non' });
-      if (ecoute) { taire(); $('vous').textContent = ''; demarrer(); } else { arreter(); $('vous').textContent = 'Écoute coupée. Touchez le micro pour la réactiver.'; }
+      const e = etat(); bloque = false;
+      if (e === 'ecoute' || e === 'entend') {          // micro ouvert → on le coupe
+        ecoute = false; memo(false); arreter(); $('vous').textContent = 'Micro coupé. Touchez « Micro coupé » pour reparler, ou écrivez.';
+      } else {                                          // coupé, en attente ou pendant la réponse → on parle
+        ecoute = true; memo(true); taire(); $('vous').textContent = ''; setTimeout(demarrer, 150);
+      }
+      track('ecoute-toggle', { on: ecoute ? 'oui' : 'non', depuis: e });
       majMicro();
     });
     // 1re interaction : autorise le micro et la voix (règles des navigateurs)
-    const premiere = () => { bloque = false; demarrer(); };
+    const premiere = ev => { if (ev && ev.target && ev.target.closest && ev.target.closest('#micro')) return; bloque = false; demarrer(); };
     document.addEventListener('pointerdown', premiere, { once: true });
     document.addEventListener('keydown', premiere, { once: true });
     document.addEventListener('visibilitychange', () => { if (document.hidden) arreter(); else window.__reprendreEcoute(); });
@@ -325,7 +358,15 @@
   // ---------- nouvelle visite
   const accueil = () => montrer(esc(ACCUEIL) + "<div class='disc'>Je suis une intelligence artificielle : je ne pose pas de diagnostic et ne remplace pas un professionnel de santé.</div>");
   $('reset').addEventListener('click', () => { taire(); HIST = []; $('vous').textContent = ''; fermerRayon(); accueil(); });
-  setTimeout(() => { if (!HIST.length) accueil(); }, 500);
+  // Bonjour à l'oral : tout de suite si le navigateur l'autorise, sinon au premier geste du visiteur
+  let bonjourDit = false;
+  const direBonjour = () => { if (bonjourDit || HIST.length || !son) return; bonjourDit = true; dire(ACCUEIL); };
+  const bonjourGeste = () => {
+    document.removeEventListener('pointerdown', bonjourGeste, true); document.removeEventListener('keydown', bonjourGeste, true);
+    if (!voixOk) { bonjourDit = false; setTimeout(() => { if (!occupe) direBonjour(); }, 250); }
+  };
+  document.addEventListener('pointerdown', bonjourGeste, true); document.addEventListener('keydown', bonjourGeste, true);
+  setTimeout(() => { if (!HIST.length) { accueil(); direBonjour(); } }, 500);
 
   // ---------- Pro : réservation / liste, borne (voir pro.js)
   if (window.__proInit) window.__proInit({ $, esc, taire, fermerRayon, accueil, ouvrirRayon, dire, boucheOn, boucheOff });
