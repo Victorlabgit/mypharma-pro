@@ -727,6 +727,11 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     t.addEventListener('click', function () {
       tabs.forEach(function (u) { var on = u === t; u.setAttribute('aria-selected', on); document.getElementById(u.getAttribute('aria-controls')).hidden = !on; });
       // La démo masquée est arrêtée (voix, micro) ; celle qu'on affiche repart de zéro.
+      var taire = function (w) {
+        try { if (w.speechSynthesis) w.speechSynthesis.cancel(); } catch (_) {}
+        try { for (var i = 0; i < w.frames.length; i++) taire(w.frames[i]); } catch (_) {}
+      };
+      taire(window);
       tabs.forEach(function (u) {
         var fr = document.querySelector('#' + u.getAttribute('aria-controls') + ' iframe');
         if (!fr) return;
