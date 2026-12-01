@@ -546,23 +546,23 @@ h2{max-width:20ch}
           <div class="reg"><label for="s-site">Part des visiteurs du site qui l’interrogent</label><output for="s-site"></output><input type="range" id="s-site" min="0" max="15" step="0.5" value="4"></div>
           <div class="reg"><label for="s-conv">Échanges suivis d’un achat conseillé</label><output for="s-conv"></output><input type="range" id="s-conv" min="0" max="60" step="1" value="25"></div>
           <div class="reg"><label for="s-panier">Montant moyen de cet achat</label><output for="s-panier"></output><input type="range" id="s-panier" min="5" max="60" step="1" value="20"></div>
-          <div class="reg"><label for="s-subst">Taux de substitution</label><output for="s-subst"></output><input type="range" id="s-subst" min="0" max="100" step="5" value="50"><small>Part de ces achats que le patient aurait faits chez vous de toute façon. Elle est retirée du chiffre d’affaires additionnel.</small></div>
+          
           <div class="reg"><label for="s-min">Minutes d’équipe économisées par échange en borne</label><output for="s-min"></output><input type="range" id="s-min" min="0" max="5" step="0.5" value="2"></div>
         </fieldset>
       </form>
       <div class="resultats" aria-live="polite">
         <div class="res"><div class="v" id="r-ech">0</div><div class="l2">échanges par mois (borne et site)</div></div>
         <div class="res"><div class="v" id="r-ventes">0</div><div class="l2">achats conseillés par mois</div></div>
-        <div class="res fort"><div class="v" id="r-ca">0 €</div><div class="l2">chiffre d’affaires additionnel estimé par mois, après substitution</div></div>
-        <div class="res fort"><div class="v" id="r-marge">0 €</div><div class="l2">marge brute additionnelle estimée par mois</div></div>
+        <div class="res fort"><div class="v" id="r-ca">0 €</div><div class="l2">chiffre d’affaires généré par mois par les achats conseillés</div></div>
+        <div class="res fort"><div class="v" id="r-marge">0 €</div><div class="l2">marge brute générée par mois</div></div>
         <div class="res"><div class="v" id="r-h">0 h</div><div class="l2">de temps d’équipe libéré par mois</div></div>
         <div class="res"><div class="v" id="r-temps">0 €</div><div class="l2">valeur de ce temps, au coût horaire indiqué</div></div>
-        <div class="res large"><div class="v" id="r-an">0 €</div><div class="l2">marge brute additionnelle estimée sur un an. Le temps libéré n’y est pas ajouté : c’est du temps rendu à l’équipe, pas de l’argent encaissé.</div></div>
-        <p class="avert">Chiffre d’affaires, marge et temps valorisé sont trois grandeurs différentes et ne s’additionnent pas. Les repères affichés viennent de sources publiques ; les taux d’usage, de conversion et de substitution sont des hypothèses, à confirmer chez vous pendant un essai.</p>
+        <div class="res large"><div class="v" id="r-an">0 €</div><div class="l2">marge brute générée sur un an. Le temps libéré n’y est pas ajouté : c’est du temps rendu à l’équipe, pas de l’argent encaissé.</div></div>
+        <p class="avert">Chiffre d’affaires, marge et temps valorisé sont trois grandeurs différentes et ne s’additionnent pas. Les repères affichés viennent de sources publiques ; les taux d’usage et de conversion sont des hypothèses, à confirmer chez vous pendant un essai.</p>
       </div>
     </div>
     <details class="hyp"><summary>Voir le calcul</summary>
-      <p style="margin-top:12px">Échanges = personnes par jour × jours × part borne + visites du site × part site. Achats = échanges × taux d’achat. Chiffre d’affaires additionnel = achats × montant × (1 − substitution). Marge = chiffre d’affaires additionnel × taux de marge. Temps libéré = échanges en borne × minutes ÷ 60.</p>
+      <p style="margin-top:12px">Échanges = personnes par jour × jours × part borne + visites du site × part site. Achats = échanges × taux d’achat. Chiffre d’affaires = achats × montant. Marge = chiffre d’affaires × taux de marge. Temps libéré = échanges en borne × minutes ÷ 60.</p>
     </details>
   </div>
 </section>
@@ -731,13 +731,13 @@ h2{max-width:20ch}
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var nb = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 });
-  var u = { pass: '', jours: ' j', visites: '', marge: ' %', cout: ' €/h', borne: ' %', site: ' %', conv: ' %', panier: ' €', subst: ' %', min: ' min' };
+  var u = { pass: '', jours: ' j', visites: '', marge: ' %', cout: ' €/h', borne: ' %', site: ' %', conv: ' %', panier: ' €', min: ' min' };
   function v(k) { return parseFloat($('s-' + k).value); }
   function calc() {
     Object.keys(u).forEach(function (k) { var x = v(k); $('s-' + k).previousElementSibling.value = (k === 'borne' || k === 'site' || k === 'min' ? String(x).replace('.', ',') : nb.format(x)) + u[k]; });
     var eb = v('pass') * v('jours') * v('borne') / 100, es = v('visites') * v('site') / 100;
     var ach = (eb + es) * v('conv') / 100;
-    var ca = ach * v('panier') * (1 - v('subst') / 100);
+    var ca = ach * v('panier');
     var mg = ca * v('marge') / 100;
     var h = eb * v('min') / 60;
     $('r-ech').textContent = nb.format(eb + es);
