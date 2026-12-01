@@ -550,7 +550,7 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
           <div class="tuile"><label for="s-panier">Panier moyen</label><output for="s-panier"></output><input type="range" id="s-panier" min="5" max="60" step="1" value="20"><small>Hors ordonnance : 17 € en moyenne</small></div>
           <div class="tuile"><label for="s-marge">Taux de marge</label><output for="s-marge"></output><input type="range" id="s-marge" min="15" max="45" step="1" value="30"><small>Parapharmacie : 25 à 35 %</small></div>
           <div class="tuile"><label for="s-cout">Coût horaire équipe</label><output for="s-cout"></output><input type="range" id="s-cout" min="15" max="45" step="1" value="19"><small>Préparateur, charges comprises</small></div>
-          <div class="tuile tuile--large"><label for="s-abo">Abonnement mensuel</label><output for="s-abo"></output><input type="range" id="s-abo" min="49" max="199" step="10" value="149"><small>Site et borne : 149 € par mois</small></div>
+          <div class="tuile tuile--large"><label for="s-abo">Abonnement mensuel</label><output for="s-abo"></output><input type="range" id="s-abo" min="0" max="2" step="1" value="2" list="abo-crans"><datalist id="abo-crans"><option value="0"></option><option value="1"></option><option value="2"></option></datalist><small id="abo-nom">Site et borne</small></div>
         </fieldset>
         <div class="scen-cartes" role="group" aria-label="Scénario">
           <button type="button" class="scen-c" data-s="prudent" aria-pressed="true"><b>Prudent</b><span>Une utilisation modérée de la borne et du site</span></button>
@@ -748,7 +748,8 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
   var S = { prudent: { borne: 15, site: 10, conv: 50, min: 2 }, central: { borne: 40, site: 15, conv: 60, min: 3 }, ambitieux: { borne: 60, site: 25, conv: 70, min: 4 } };
   var sc = S.prudent;
   var u = { pass: '', jours: ' j', visites: '', panier: ' €', marge: ' %', cout: ' €/h', abo: ' €' };
-  function v(k) { return k in sc ? sc[k] : parseFloat($('s-' + k).value); }
+  var ABO = [{ p: 69, n: 'Site seul' }, { p: 99, n: 'Borne seule' }, { p: 149, n: 'Site et borne' }];
+  function v(k) { if (k === 'abo') return ABO[+$('s-abo').value].p; return k in sc ? sc[k] : parseFloat($('s-' + k).value); }
   function calc() {
     Object.keys(u).forEach(function (k) { $('s-' + k).previousElementSibling.value = nb.format(v(k)) + u[k]; });
     var eb = v('pass') * v('jours') * v('borne') / 100, es = v('visites') * v('site') / 100;
@@ -757,6 +758,7 @@ div[role=region][aria-label="Cookies"]{left:auto!important;right:16px!important}
     var mg = ca * v('marge') / 100;
     var h = eb * v('min') / 60;
     var parVente = v('panier') * v('marge') / 100;
+    $('abo-nom').textContent = ABO[+$('s-abo').value].n;
     $('r-ca').textContent = nb.format(ca) + ' €';
     $('r-an').textContent = nb.format(mg * 12) + ' €';
     $('r-seuil').textContent = parVente > 0 ? nb.format(Math.ceil(v('abo') / parVente)) : '–';
