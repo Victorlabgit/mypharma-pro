@@ -25,8 +25,8 @@
   },
   "catalogue": [
     {
-      "nom": "Crème émolliente corps",
-      "marque": "",
+      "nom": "Lipikar Baume AP+M",
+      "marque": "La Roche-Posay",
       "pour": "Peaux très sèches, toute la famille",
       "mots": [
         "peau seche",
@@ -39,11 +39,12 @@
       "emplacement": "",
       "couleur": "#6aa7a0",
       "rayon": "Peau sèche",
-      "forme": "pot"
+      "forme": "pot",
+      "photo": "/demo/produits/3337875763790.jpg"
     },
     {
-      "nom": "Huile lavante surgras",
-      "marque": "",
+      "nom": "Lipikar Huile lavante AP+",
+      "marque": "La Roche-Posay",
       "pour": "Se laver sans dessécher",
       "mots": [
         "peau seche",
@@ -53,11 +54,12 @@
       "emplacement": "",
       "couleur": "#8fb39a",
       "rayon": "Peau sèche",
-      "forme": "flacon"
+      "forme": "flacon",
+      "photo": "/demo/produits/3337875905466.jpg"
     },
     {
-      "nom": "Crème mains réparatrice",
-      "marque": "",
+      "nom": "Crème mains concentrée",
+      "marque": "Neutrogena",
       "pour": "Mains abîmées par le froid",
       "mots": [
         "mains",
@@ -68,11 +70,12 @@
       "emplacement": "",
       "couleur": "#c98f7a",
       "rayon": "Peau sèche",
-      "forme": "tube"
+      "forme": "tube",
+      "photo": "/demo/produits/4012273123009.jpg"
     },
     {
-      "nom": "Spray d'eau de mer",
-      "marque": "",
+      "nom": "Hygiène et confort du nez",
+      "marque": "Stérimar",
       "pour": "Laver le nez au quotidien",
       "mots": [
         "nez",
@@ -83,11 +86,12 @@
       "emplacement": "",
       "couleur": "#5fa8d3",
       "rayon": "Nez bouché, rhume",
-      "forme": "spray"
+      "forme": "spray",
+      "photo": "/demo/produits/10426524.jpg"
     },
     {
-      "nom": "Mouchoirs extra-doux",
-      "marque": "",
+      "nom": "Mouchoirs",
+      "marque": "Kleenex",
       "pour": "Nez irrité",
       "mots": [
         "mouchoir",
@@ -97,7 +101,8 @@
       "emplacement": "",
       "couleur": "#9bc4b0",
       "rayon": "Nez bouché, rhume",
-      "forme": "boite"
+      "forme": "boite",
+      "photo": "/demo/produits/50375301.jpg"
     },
     {
       "nom": "Miel de thym",
@@ -129,8 +134,8 @@
       "forme": "boite"
     },
     {
-      "nom": "Crème solaire SPF 50+",
-      "marque": "",
+      "nom": "Lait SPF 50+",
+      "marque": "Avène",
       "pour": "Protéger la peau exposée",
       "mots": [
         "soleil",
@@ -140,11 +145,12 @@
       "emplacement": "",
       "couleur": "#f0a64a",
       "rayon": "Soleil",
-      "forme": "tube"
+      "forme": "tube",
+      "photo": "/demo/produits/3282770100747.jpg"
     },
     {
-      "nom": "Lait après-soleil",
-      "marque": "",
+      "nom": "Posthelios après-soleil",
+      "marque": "La Roche-Posay",
       "pour": "Hydrater après l'exposition",
       "mots": [
         "apres-soleil",
@@ -154,11 +160,12 @@
       "emplacement": "",
       "couleur": "#e98a6b",
       "rayon": "Soleil",
-      "forme": "tube"
+      "forme": "tube",
+      "photo": "/demo/produits/3433422407909.jpg"
     },
     {
-      "nom": "Liniment oléo-calcaire",
-      "marque": "",
+      "nom": "Liniment",
+      "marque": "Mustela",
       "pour": "Nettoyer le siège au change",
       "mots": [
         "bebe",
@@ -169,11 +176,12 @@
       "emplacement": "",
       "couleur": "#f2c6a0",
       "rayon": "Bébé",
-      "forme": "flacon"
+      "forme": "flacon",
+      "photo": "/demo/produits/3504100102871.jpg"
     },
     {
-      "nom": "Crème pour le change",
-      "marque": "",
+      "nom": "Crème change bio",
+      "marque": "Mustela",
       "pour": "Protéger les fesses de bébé",
       "mots": [
         "bebe",
@@ -183,7 +191,8 @@
       "emplacement": "",
       "couleur": "#9cc7e0",
       "rayon": "Bébé",
-      "forme": "tube"
+      "forme": "tube",
+      "photo": "/demo/produits/3504105034337.jpg"
     }
   ]
 }
