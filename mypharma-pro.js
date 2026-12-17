@@ -5,7 +5,9 @@
  *   Borne (totem tactile en mode kiosque) : ouvrir https://pro.mypharmaia.com/officine/?p=votre-officine&mode=borne
  *
  * Attributs : data-config (identifiant de la pharmacie), data-api="demo" (démonstration hors ligne),
- *             data-bulle (phrase de la bulle d'invitation, facultatif).
+ *             data-bulle (phrase de la bulle d'invitation, facultatif),
+ *             data-nom / data-ville (démo « essayer » seulement : passés après le # de l'adresse, donc jamais envoyés à un serveur),
+ *             data-ouvert (ouvre la pharmacienne virtuelle tout de suite).
  */
 (function () {
   'use strict';
@@ -16,6 +18,8 @@
   var api = s.getAttribute('data-api');
   var invite = s.getAttribute('data-bulle') || 'Une question ? Je vous écoute.';
   var url = base + 'officine/?p=' + encodeURIComponent(id) + '&mode=site' + (api ? '&api=' + encodeURIComponent(api) : '');
+  var essaiNom = s.getAttribute('data-nom'), essaiVille = s.getAttribute('data-ville');
+  if (id === 'demo' && essaiNom) url += '#nom=' + encodeURIComponent(essaiNom.slice(0, 60)) + (essaiVille ? '&ville=' + encodeURIComponent(essaiVille.slice(0, 40)) : '');
 
   var hote = document.createElement('div');
   hote.setAttribute('data-mypharma-pro', '');
@@ -66,6 +70,7 @@
     bulle.classList.add('cache');
   }
   lanceur.addEventListener('click', function () { ouvrir(!panneau.classList.contains('ouvert')); });
+  if (s.hasAttribute('data-ouvert')) setTimeout(function () { ouvrir(true); }, 900);
 
   // Bonjour à voix haute : c'est la page de la pharmacie qui parle (le navigateur l'autorise après le clic),
   // la pharmacienne de l'officine bouge les lèvres en même temps.

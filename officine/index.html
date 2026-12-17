@@ -115,6 +115,17 @@
   function charge(src) { return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.body.appendChild(s); }); }
   fetch('../pharmacies/' + id + '.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (C) {
     var api = q.get('api') || C.api || 'https://mypharma.victor-andre-wagner.workers.dev';
+    // Essai (pro.mypharmaia.com/essayer) : nom et ville tapés par le pharmacien, lus après le # (jamais envoyés à un serveur,
+    // jamais enregistrés), et seulement sur la pharmacie de démonstration.
+    if (id === 'demo') {
+      var h = new URLSearchParams(location.hash.slice(1)), propre = function (v, n) { return String(v || '').replace(/[<>{}\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n); };
+      var eNom = propre(h.get('nom'), 60), eVille = propre(h.get('ville'), 40);
+      if (eNom) {
+        if (!/pharma/i.test(eNom)) eNom = 'Pharmacie ' + eNom;
+        C.nom = eNom;
+        C.accueil = 'Bonjour, je suis la pharmacienne virtuelle de la ' + eNom + (eVille ? ', à ' + eVille : '') + '. Dites-moi ce qui vous amène : depuis quand, où, ce qui vous gêne.';
+      }
+    }
     var groupes = {};
     (C.catalogue || []).filter(function (p) { return p && p.nom && !p.medicament; }).forEach(function (p) {
       var t = p.rayon || 'Conseillé pour vous', g = groupes[t] || (groupes[t] = { id: norm(t).replace(/[^a-z0-9]+/g, '-'), titre: t, mots: [], produits: [] });

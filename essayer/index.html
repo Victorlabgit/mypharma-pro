@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Essayer My Pharma IA avec le nom de votre pharmacie</title>
+<meta name="description" content="Tapez le nom de votre pharmacie et votre ville : en une minute, voyez la pharmacienne virtuelle (IA) sur votre site. Rien n’est enregistré.">
+<link rel="canonical" href="https://pro.mypharmaia.com/essayer/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M21 3h18v18h18v18H39v18H21V39H3V21h18z' fill='%2319c26b'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --encre:#13241d; --officine:#0e6b4f; --led:#19c26b; --mineral:#eef2ef; --blouse:#dde8f0; --blanc:#fff; --gris:#5b6b63; --trait:#cfd9d3;
+  --texte:"Manrope",system-ui,sans-serif; --l:min(1180px,calc(100vw - 48px));
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--mineral);color:var(--encre);font:400 17px/1.65 var(--texte);-webkit-font-smoothing:antialiased}
+a{color:var(--officine)}
+:focus-visible{outline:3px solid var(--led);outline-offset:3px;border-radius:4px}
+.l{width:var(--l);margin:0 auto}
+h1,h2,h3{font-weight:700;letter-spacing:-.015em;line-height:1.18;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:15px 26px;font:600 16px var(--texte);text-decoration:none;cursor:pointer;transition:background .15s}
+.btn--plein{background:var(--officine);color:#fff}.btn--plein:hover{background:#0b5a42}
+.btn--ligne{background:transparent;color:var(--encre);box-shadow:inset 0 0 0 1.5px var(--encre)}.btn--ligne:hover{background:#fff}
+
+.tete{position:sticky;top:0;z-index:10;background:rgba(238,242,239,.92);backdrop-filter:blur(8px);border-bottom:1px solid transparent}
+.tete .l{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.marque{display:flex;align-items:center;gap:10px;font:700 19px var(--texte);color:var(--encre);text-decoration:none;white-space:nowrap}
+.marque svg{width:22px;height:22px;color:var(--led)}.marque span{font-weight:500;color:var(--gris)}
+.tete .btn{padding:11px 20px;font-size:15px}
+
+.haut{padding:56px 0 36px}
+.haut h1{font-size:clamp(32px,4vw,48px);max-width:21ch}
+.haut p{font-size:19px;max-width:36em;margin:20px 0 0;color:#2c3d35}
+
+.essai{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:14px;align-items:end;margin-top:32px;padding:22px;background:#fff;border-radius:18px;box-shadow:0 20px 50px -35px rgba(19,36,29,.5)}
+.essai label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px}
+.essai input{font:500 17px var(--texte);padding:13px 15px;border:1.5px solid var(--trait);border-radius:12px;background:#fff;color:var(--encre)}
+.essai input:focus{border-color:var(--officine);outline:none}
+.essai .btn{height:52px}
+.discret{grid-column:1/-1;margin:0;font-size:14px;color:var(--gris)}
+
+.apercu{padding:24px 0 72px;scroll-margin-top:80px}
+.apercu[hidden]{display:none}
+.scene{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
+.navigateur{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 40px 80px -40px rgba(19,36,29,.45)}
+.navigateur .barre{display:flex;align-items:center;gap:7px;height:40px;padding:0 14px;background:#f4f6f5;border-bottom:1px solid #e3e8e5}
+.navigateur .barre b{width:11px;height:11px;border-radius:50%;background:#d5dcd8}
+.navigateur .barre span{margin-left:14px;flex:1;max-width:360px;height:24px;border-radius:7px;background:#fff;font:13px/24px var(--texte);color:#7b8a83;padding:0 10px;box-shadow:inset 0 0 0 1px #e3e8e5;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.navigateur iframe{display:block;width:100%;height:640px;border:0}
+.guide{background:#fff;border-radius:18px;padding:24px}
+.guide h2{font-size:20px}
+.guide ol{margin:14px 0 0;padding-left:20px}.guide li{margin:8px 0}
+.guide p{font-size:14px;color:var(--gris);margin:16px 0 0}
+
+.offre{padding:72px 0 88px;background:var(--blouse)}
+.offre .l{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.cadeau{display:inline-block;background:var(--encre);color:#fff;border-radius:999px;padding:6px 16px;font-weight:700;font-size:15px;margin-bottom:18px}
+.offre h2{font-size:clamp(26px,3vw,38px);max-width:22ch}
+.offre .texte p{font-size:18px;color:#2c3d35;max-width:32em}
+.prix{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:10px}
+.prix li{display:flex;justify-content:space-between;gap:16px;background:#fff;border-radius:12px;padding:14px 18px}
+.prix b{white-space:nowrap}
+.note{font-size:14px;color:var(--gris);margin-top:12px}
+.contact{background:#fff;border-radius:18px;padding:28px;box-shadow:0 20px 50px -35px rgba(19,36,29,.5)}
+.contact h3{font-size:22px}
+.contact p{margin:12px 0 22px;color:#2c3d35}
+.contact .btn{width:100%}
+.contact .btn + .btn{margin-top:12px}
+.contact small{display:block;margin-top:14px;color:var(--gris);font-size:13px}
+
+footer{padding:28px 0;font-size:14px;color:var(--gris)}
+footer .l{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+footer a{color:var(--gris)}
+
+@media (max-width:900px){
+  .essai{grid-template-columns:1fr}
+  .scene,.offre .l{grid-template-columns:1fr}
+  .navigateur iframe{height:600px}
+  .tete .btn{display:none}
+}
+</style>
+<script defer src="/consent-ga.js" data-ga="G-MGR4RYZDSX" data-lang="fr" data-bg="#ffffff" data-fg="#13241d" data-border="#dfe6e2" data-shadow="0 10px 30px rgba(19,36,29,.14)" data-radius="16px" data-font="'Manrope',system-ui,sans-serif" data-btn-radius="999px" data-yes-bg="#0e6b4f" data-yes-fg="#ffffff" data-no-fg="#0e6b4f" data-no-border="#0e6b4f" data-link="#0e6b4f" data-privacy="https://mypharmaia.com/confidentialite.html"></script>
+</head>
+<body>
+<header class="tete">
+  <div class="l">
+    <a class="marque" href="/"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M21 3h18v18h18v18H39v18H21V39H3V21h18z" fill="currentColor"/></svg>My Pharma IA <span>Pro</span></a>
+    <a class="btn btn--plein" href="#offre">Premier mois offert</a>
+  </div>
+</header>
+
+<main>
+<section class="haut">
+  <div class="l">
+    <h1>Voyez votre pharmacienne virtuelle sur votre site, en une minute.</h1>
+    <p>Tapez le nom de votre pharmacie et votre ville : l’aperçu s’affiche à votre nom, avec une pharmacienne virtuelle (une intelligence artificielle) prête à répondre à vos patients.</p>
+    <form class="essai" id="essai" autocomplete="off">
+      <label>Nom de votre pharmacie<input name="nom" required maxlength="60" placeholder="Pharmacie du Centre"></label>
+      <label>Ville<input name="ville" maxlength="40" placeholder="Nantes"></label>
+      <button class="btn btn--plein">Voir mon aperçu</button>
+      <p class="discret">Rien n’est enregistré : le nom et la ville restent dans votre navigateur et disparaissent quand vous fermez la page.</p>
+    </form>
+  </div>
+</section>
+
+<section class="apercu" id="apercu" hidden aria-live="polite">
+  <div class="l scene">
+    <div class="navigateur">
+      <div class="barre"><b></b><b></b><b></b><span id="adresse">le site de votre pharmacie</span></div>
+      <iframe id="vue" title="Aperçu : le site de votre pharmacie avec la pharmacienne virtuelle"></iframe>
+    </div>
+    <aside class="guide">
+      <h2>À essayer maintenant</h2>
+      <ol>
+        <li>Cliquez sur le visage de la pharmacienne virtuelle, en bas à droite de votre site : elle se présente à votre nom.</li>
+        <li>Cliquez sur une suggestion (« Peau très sèche », « Mal de gorge »…) ou posez votre propre question.</li>
+        <li>Elle conseille, oriente vers l’équipe ou le médecin quand il le faut, et propose des produits de parapharmacie.</li>
+        <li>Le patient peut réserver : la demande part à votre équipe (ici, rien n’est envoyé).</li>
+      </ol>
+      <p>Produits de démonstration ; à l’installation, ce sont vos produits, vos gammes et vos couleurs. Jamais de médicaments. Photos de produits : Open Beauty Facts et Open Food Facts (CC BY-SA).</p>
+    </aside>
+  </div>
+</section>
+
+<section class="offre" id="offre" aria-labelledby="h-offre">
+  <div class="l">
+    <div class="texte">
+      <span class="cadeau">Premier mois offert</span>
+      <h2 id="h-offre">Pour les premières pharmacies équipées, quelle que soit la formule.</h2>
+      <ul class="prix">
+        <li><span>Site : la pharmacienne virtuelle sur votre site, 24h/24</span><b>69 € HT / mois</b></li>
+        <li><span>Borne : dans votre espace de vente, avec la voix</span><b>99 € HT / mois</b></li>
+        <li><span>Site et borne : un seul catalogue pour les deux</span><b>149 € HT / mois</b></li>
+      </ul>
+      <p class="note">Borne : matériel en plus (borne tactile 22 pouces à 3 000 € HT, livrée et installée, ou votre propre écran tactile compatible). Aucune connexion à votre logiciel de caisse.</p>
+    </div>
+    <div class="contact">
+      <h3>On l’installe chez vous ?</h3>
+      <p>Nous préparons votre pharmacienne virtuelle avec vos produits et vos couleurs, et nous vous la présentons en 15 minutes.</p>
+      <a class="btn btn--plein" id="ecrire" href="mailto:contact@mypharmaia.com?subject=Premier%20mois%20offert">Être recontacté</a>
+      <a class="btn btn--ligne" href="/#contact">Réserver une démonstration</a>
+      <small>« Être recontacté » ouvre votre messagerie avec un message pré-rempli : rien n’est envoyé sans vous.</small>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="l"><span>My Pharma IA Pro, la pharmacienne virtuelle des officines. <a href="/">Découvrir l’offre</a></span><span><a href="https://mypharmaia.com/mentions-legales.html">Mentions légales</a> &nbsp; <a href="https://mypharmaia.com/confidentialite.html">Confidentialité</a> &nbsp; <a href="#" data-cookie-settings>Cookies</a> &nbsp; <a href="mailto:contact@mypharmaia.com">contact@mypharmaia.com</a></span></div></footer>
+
+<script>
+(function () {
+  'use strict';
+  var f = document.getElementById('essai'), apercu = document.getElementById('apercu'), vue = document.getElementById('vue');
+  var propre = function (v, n) { return String(v || '').replace(/[<>{}\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n); };
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!f.reportValidity()) return;
+    var nom = propre(f.nom.value, 60), ville = propre(f.ville.value, 40);
+    if (!nom) return;
+    var affiche = /pharma/i.test(nom) ? nom : 'Pharmacie ' + nom;
+    document.getElementById('adresse').textContent = 'Votre site · ' + affiche + (ville ? ' · ' + ville : '');
+    // Le nom et la ville passent après le # : ils ne sont jamais envoyés à un serveur.
+    vue.src = '../demo/site-pharmacie.html#nom=' + encodeURIComponent(nom) + (ville ? '&ville=' + encodeURIComponent(ville) : '') ;
+    apercu.hidden = false;
+    document.getElementById('ecrire').href = 'mailto:contact@mypharmaia.com?subject=' + encodeURIComponent('Premier mois offert : ' + affiche + (ville ? ' (' + ville + ')' : '')) +
+      '&body=' + encodeURIComponent('Bonjour,\n\nJ’ai essayé l’aperçu de la pharmacienne virtuelle et j’aimerais en savoir plus.\n\nPharmacie : ' + affiche + (ville ? '\nVille : ' + ville : '') + '\nTéléphone : \n\nMerci.');
+    apercu.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  });
+})();
+</script>
+</body>
+</html>

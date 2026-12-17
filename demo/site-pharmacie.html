@@ -11,16 +11,39 @@
   header b{font-size:22px;color:#1f7a5a}nav a{margin-left:22px;color:#24312b;text-decoration:none;font-family:system-ui,sans-serif;font-size:15px}
   .hero{padding:80px 6vw;background:linear-gradient(120deg,#e8f1ec,#fbfaf6)}.hero h1{font-size:44px;margin:0 0 12px;max-width:640px}.hero p{font-size:19px;max-width:560px;font-family:system-ui,sans-serif}
   .cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;padding:40px 6vw}.cartes div{background:#fff;border:1px solid #e6e2d8;border-radius:12px;padding:20px;font-family:system-ui,sans-serif}
+  @media (max-width:640px){nav{display:none}.hero{padding:48px 6vw}.hero h1{font-size:34px}}
   .bandeau{margin:0 6vw 40px;padding:14px 18px;border-radius:10px;background:#fff3cd;font-family:system-ui,sans-serif;font-size:14px}
 </style>
 </head>
 <body>
-<header><b>✚ Pharmacie des Tilleuls</b><nav><a href="#">Horaires</a><a href="#">Services</a><a href="#">Contact</a></nav></header>
-<section class="hero"><h1>Votre pharmacie de quartier</h1><p>Conseil, vaccination, parapharmacie. Ouvert du lundi au samedi.</p></section>
-<div class="bandeau">Page de démonstration : pharmacie fictive. La pharmacienne virtuelle (en bas à droite) tourne en mode démo, sans réseau ; une ligne de code suffit à l’installer sur le vrai site d’une pharmacie. Photos de produits : Open Beauty Facts (CC BY-SA).</div>
+<header><b id="enseigne">✚ Pharmacie des Tilleuls</b><nav><a href="#">Horaires</a><a href="#">Services</a><a href="#">Contact</a></nav></header>
+<section class="hero"><h1 id="titre">Votre pharmacie de quartier</h1><p id="chapo">Conseil, vaccination, parapharmacie. Ouvert du lundi au samedi.</p></section>
+<div class="bandeau" id="bandeau">Page de démonstration : pharmacie fictive. La pharmacienne virtuelle (en bas à droite) tourne en mode démo, sans réseau ; une ligne de code suffit à l’installer sur le vrai site d’une pharmacie. Photos de produits : Open Beauty Facts et Open Food Facts (CC BY-SA).</div>
 <section class="cartes"><div><b>Vaccination</b><p>Grippe, Covid, rappels.</p></div><div><b>Orthopédie</b><p>Conseil personnalisé.</p></div><div><b>Parapharmacie</b><p>Dermocosmétique, bébé, solaire.</p></div></section>
 
-<!-- Installation de l'assistante : c'est tout. -->
-<script src="../mypharma-pro.js" data-config="demo" data-api="demo" defer></script>
+<!-- Installation de l'assistante : sur un vrai site, c'est une seule ligne :
+     <script src="https://pro.mypharmaia.com/mypharma-pro.js" data-config="votre-officine" defer></script> -->
+<script>
+/* Essai (pro.mypharmaia.com/essayer) : le nom et la ville arrivent après le # de l'adresse.
+   Ils ne quittent jamais le navigateur et ne sont enregistrés nulle part. */
+(function () {
+  var h = new URLSearchParams(location.hash.slice(1));
+  var propre = function (v, n) { return String(v || '').replace(/[<>{}\u0000-\u001f]/g, '').replace(/\s+/g, ' ').trim().slice(0, n); };
+  var nom = propre(h.get('nom'), 60), ville = propre(h.get('ville'), 40);
+  var sc = document.createElement('script');
+  sc.src = '../mypharma-pro.js'; sc.defer = true;
+  sc.setAttribute('data-config', 'demo'); sc.setAttribute('data-api', 'demo');
+  if (nom) {
+    if (!/pharma/i.test(nom)) nom = 'Pharmacie ' + nom;
+    document.title = nom + (ville ? ' · ' + ville : '') + ' (aperçu)';
+    document.getElementById('enseigne').textContent = '✚ ' + nom;
+    document.getElementById('titre').textContent = ville ? 'Votre pharmacie à ' + ville : 'Votre pharmacie de quartier';
+    document.getElementById('bandeau').textContent = 'Aperçu : votre site avec la pharmacienne virtuelle (en bas à droite). Produits de démonstration ; vos propres produits et vos couleurs sont ajoutés à l’installation. Réponses générées par une intelligence artificielle. Rien de ce que vous tapez n’est enregistré. Photos de produits : Open Beauty Facts et Open Food Facts (CC BY-SA).';
+    sc.setAttribute('data-nom', nom); if (ville) sc.setAttribute('data-ville', ville);
+  }
+  if (h.has('ouvert')) sc.setAttribute('data-ouvert', '');
+  document.body.appendChild(sc);
+})();
+</script>
 </body>
 </html>

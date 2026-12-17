@@ -83,7 +83,7 @@
     function dessinerPanier(etat) {
       var z = $('panier');
       var titre = '<h2>' + CTA + '</h2>';
-      if (etat === 'envoye') { z.innerHTML = titre + '<p class="merci">Demande envoyée ✓ L’équipe de la ' + esc(C.nom) + ' vous rappelle pour confirmer la disponibilité.</p>'; return; }
+      if (etat === 'envoye') { z.innerHTML = titre + '<p class="merci">Demande envoyée ✓ L’équipe de la ' + esc(C.nom) + ' vous rappelle pour confirmer la disponibilité.' + (C.api === 'demo' ? ' <small>(Démonstration : rien n’a été envoyé ni enregistré.)</small>' : '') + '</p>'; return; }
       if (etat === 'erreur') { z.innerHTML = titre + '<p class="petit">Envoi impossible pour le moment. ' + (C.telephone ? 'Appelez la pharmacie au ' + esc(C.telephone) + '.' : 'Réessayez dans un instant.') + '</p>'; return; }
       if (!panier.length) { z.innerHTML = titre + '<p class="petit">Votre liste est vide. Touchez « ' + esc(C.cta) + ' » sous un produit du rayon.</p>'; return; }
       var liste = '<ul class="panier">' + panier.map(function (p) {

@@ -106,7 +106,7 @@
     },
     {
       "nom": "Miel de thym",
-      "marque": "",
+      "marque": "Jardin Bio étic",
       "pour": "Dans une boisson chaude",
       "mots": [
         "gorge",
@@ -117,11 +117,13 @@
       "emplacement": "",
       "couleur": "#d9a23b",
       "rayon": "Gorge et voix",
-      "forme": "pot"
+      "forme": "pot",
+      "photo": "/demo/produits/3456300014754.jpg",
+      "ref": "3456300014754"
     },
     {
       "nom": "Tisane thym-citron",
-      "marque": "",
+      "marque": "Jardin Bio étic",
       "pour": "Boire chaud et souvent",
       "mots": [
         "gorge",
@@ -131,7 +133,9 @@
       "emplacement": "",
       "couleur": "#7aa36b",
       "rayon": "Gorge et voix",
-      "forme": "boite"
+      "forme": "boite",
+      "photo": "/demo/produits/3760020509385.jpg",
+      "ref": "3760020509385"
     },
     {
       "nom": "Lait SPF 50+",
